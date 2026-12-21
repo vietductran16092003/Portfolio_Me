@@ -118,19 +118,22 @@ def validate_application(data, *, creating: bool = False) -> list[str]:
             errors.append(f"{field} phải là ngày dạng YYYY-MM-DD")
     if "status" in data and data["status"] not in STATUSES:
         errors.append("Tình trạng không hợp lệ")
+    cv = data.get("cv_file_id")
+    if cv not in (None, "") and not (isinstance(cv, int) and not isinstance(cv, bool) and 1 <= cv <= 2**31 - 1):
+        errors.append("CV không hợp lệ")
     return errors
 
 
 def clean_application(data: dict) -> dict:
     """Chuẩn hoá dữ liệu đã qua validate_application: cắt khoảng trắng, ngày rỗng thành None, bỏ khoá lạ."""
     out = {}
-    for key in (*APP_TEXT_LIMITS, *APP_DATE_FIELDS, "status"):
+    for key in (*APP_TEXT_LIMITS, *APP_DATE_FIELDS, "status", "cv_file_id"):
         if key not in data:
             continue
         value = data[key]
         if isinstance(value, str):
             value = value.strip()
-        if key in APP_DATE_FIELDS and value == "":
+        if (key in APP_DATE_FIELDS or key == "cv_file_id") and value == "":
             value = None
         out[key] = value
     return out

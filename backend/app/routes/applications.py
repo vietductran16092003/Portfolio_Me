@@ -1,6 +1,7 @@
 """API theo dõi ứng tuyển (chỉ chủ trang): danh sách, thêm, sửa, xoá, đổi tình trạng, lịch sử."""
 import datetime
 
+import psycopg
 from flask import Blueprint, jsonify, request
 
 from ..auth import login_required
@@ -11,7 +12,7 @@ from ..validate import clean_application, validate_application
 
 bp = Blueprint("applications", __name__, url_prefix="/api/admin/applications")
 
-COLUMNS = "id, title, company, link, posted_date, deadline, applied_date, status, notes, created_at"
+COLUMNS = "id, title, company, link, posted_date, deadline, applied_date, status, notes, created_at, cv_file_id"
 DATE_FIELDS = ("posted_date", "deadline", "applied_date")
 SORTS = {
     # job không có hạn nộp nằm cuối
@@ -49,6 +50,17 @@ def _errors(errors: list[str]):
     return jsonify(errors=errors), 400
 
 
+def _cv_exists(cv_id: int) -> bool:
+    return run("SELECT 1 AS ok FROM cv_files WHERE id = %s", (cv_id,), fetch="one") is not None
+
+
+def _check_cv(fields: dict):
+    """Trả (lỗi 400) nếu job được gắn với một CV không tồn tại."""
+    if fields.get("cv_file_id") is not None and not _cv_exists(fields["cv_file_id"]):
+        return _errors(["CV không tồn tại"])
+    return None
+
+
 @bp.get("")
 @login_required
 def list_applications():
@@ -71,11 +83,17 @@ def create_application():
         return _errors(errors)
     fields = _params(clean_application(data))
     status = fields.pop("status", DEFAULT_STATUS)
+    bad_cv = _check_cv(fields)
+    if bad_cv:
+        return bad_cv
     columns = list(fields)
-    with transaction() as conn:
-        row = conn.execute(f"INSERT INTO applications ({', '.join(columns)}) "
-                           f"VALUES ({', '.join('%(' + c + ')s' for c in columns)}) RETURNING id", fields).fetchone()
-        _apply_status(conn, row["id"], None, status)
+    try:
+        with transaction() as conn:
+            row = conn.execute(f"INSERT INTO applications ({', '.join(columns)}) "
+                               f"VALUES ({', '.join('%(' + c + ')s' for c in columns)}) RETURNING id", fields).fetchone()
+            _apply_status(conn, row["id"], None, status)
+    except psycopg.errors.ForeignKeyViolation:  # CV vừa bị xoá ở nơi khác
+        return _errors(["CV không tồn tại"])
     return jsonify(id=row["id"])
 
 
@@ -91,9 +109,15 @@ def update_application(application_id):
     if not _get(application_id):
         return jsonify(error="not_found"), 404
     fields = _params(clean_application(data))
+    bad_cv = _check_cv(fields)
+    if bad_cv:
+        return bad_cv
     if fields:  # tên cột lấy từ danh sách cố định trong clean_application, không phải từ người dùng
         sets = ", ".join(f"{c} = %({c})s" for c in fields)
-        run(f"UPDATE applications SET {sets} WHERE id = %(id)s", {**fields, "id": application_id}, fetch="none")
+        try:
+            run(f"UPDATE applications SET {sets} WHERE id = %(id)s", {**fields, "id": application_id}, fetch="none")
+        except psycopg.errors.ForeignKeyViolation:
+            return _errors(["CV không tồn tại"])
     return jsonify(_serialize(_get(application_id)))
 
 
