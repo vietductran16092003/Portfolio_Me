@@ -37,7 +37,8 @@ function fillSelect(select, options) {
 }
 
 // ---- kho CV ----
-const cvName = id => (cvs.find(c => c.id === id) || {}).name;
+// Tên CV; nếu danh sách CV chưa có id này (không tải được, hoặc CV mới thêm ở tab khác) thì hiện "CV #id" chứ không ẩn đi
+const cvName = id => (cvs.find(c => c.id === id) || {}).name || `CV #${id}`;
 
 async function loadCvs() {
   try { cvs = await api("GET", "/api/admin/cv"); }
@@ -80,7 +81,11 @@ async function openEditor(item) {
   $("editorTitle").textContent = item ? "Sửa: " + item.title : "Thêm một nơi ứng tuyển";
   FIELDS.forEach(f => { $("f-" + f).value = (item && item[f]) || ""; });
   $("f-status").value = item ? item.status : STATUSES[0];
-  $("f-cv_file_id").value = item && item.cv_file_id ? String(item.cv_file_id) : "";
+  const cvSelect = $("f-cv_file_id");
+  const cvId = item && item.cv_file_id ? String(item.cv_file_id) : "";
+  // CV của job không có trong danh sách chọn: thêm lựa chọn tạm, nếu không Lưu sẽ âm thầm bỏ liên kết CV
+  if (cvId && ![...cvSelect.options].some(o => o.value === cvId)) fillSelect(cvSelect, [[cvId, cvName(item.cv_file_id)]]);
+  cvSelect.value = cvId;
   $("delete").hidden = !item;
   $("historyBox").hidden = !item;
   const link = $("openLink");
