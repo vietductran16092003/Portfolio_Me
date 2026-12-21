@@ -1,0 +1,72 @@
+# Portfolio song ngữ (Việt / English)
+
+Trang portfolio công khai + trang quản lý riêng cho chủ trang. Ba phần tách biệt, chạy bằng Docker Compose:
+
+| Phần | Thư mục | Việc của nó |
+|---|---|---|
+| Giao diện | `frontend/` | HTML + JS thuần (không npm, không build), nginx phục vụ và chuyển `/api/*` sang backend |
+| Backend | `backend/` | API Flask, SQL thuần qua `psycopg` |
+| Cơ sở dữ liệu | `database/` | PostgreSQL trong container riêng; cấu trúc ở `schema.sql`, nội dung ban đầu ở `seed_content.json` |
+
+## Chạy lần đầu
+
+```powershell
+copy .env.example .env
+docker compose run --rm backend python hash_password.py
+```
+
+Dán dòng `ADMIN_PASSWORD_HASH=...` mà lệnh in ra vào `.env` (ký tự `$` đã được đổi thành `$$`, giữ nguyên). Đặt `SECRET_KEY` trong `.env` thành một chuỗi ngẫu nhiên dài. Sau đó:
+
+```powershell
+docker compose up -d --build
+docker compose run --rm backend python seed.py
+```
+
+- Trang công khai: http://localhost:8080/ (nút `VI | EN` ở thanh trên; `?lang=en` mở thẳng bản tiếng Anh)
+- Trang quản lý: http://localhost:8080/admin/ (đăng nhập bằng mật khẩu ở bước trên)
+
+`seed.py` chỉ nạp khi DB còn trống; thêm `--reset` để xoá nội dung và nạp lại.
+
+## File nào lo việc gì
+
+```
+backend/app/__init__.py        tạo app Flask, cấu hình cookie, đăng ký các route
+backend/app/db.py              run(): chạy một câu SQL
+backend/app/i18n.py            localize(): chọn tiếng Việt/Anh, thiếu bản Anh thì dùng bản Việt
+backend/app/validate.py        kiểm tra dữ liệu trước khi lưu (link phải http/https, ...)
+backend/app/auth.py            kiểm tra mật khẩu, chặn thử sai nhiều lần
+backend/app/routes/            mỗi tính năng một file: portfolio, auth_routes, admin_content, photo
+frontend/index.html            trang công khai
+frontend/js/render.js          dựng trang từ dữ liệu (dùng chung cho trang xem trước)
+frontend/js/ui.json            chữ giao diện hai ngôn ngữ (nhãn, nút)
+frontend/js/admin.js           trang quản lý (form hai ô Việt/English)
+frontend/admin/, login.html, preview.html
+```
+
+## Sửa gì ở đâu
+
+- **Đổi chữ giao diện** (tên mục, nút): sửa `frontend/js/ui.json`, giữ hai ngôn ngữ cùng bộ khoá.
+- **Đổi nội dung** (dự án, kinh nghiệm...): dùng trang quản lý, bấm Lưu là trang công khai đổi ngay.
+- **Thêm một trường mới cho dự án**: thêm một dòng vào `PROJECT_FIELDS` trong `frontend/js/admin.js` (để sửa được), hiển thị nó trong `frontend/js/render.js`, và nếu cần kiểm tra giá trị thì thêm vào `backend/app/validate.py`. Nội dung nằm dạng JSON trong DB nên không cần đổi `schema.sql`.
+- **Thêm bảng/cột mới**: sửa `database/schema.sql`; với DB đã chạy thì chạy tay lệnh `ALTER`/`CREATE` tương ứng (`docker compose exec db psql -U portfolio -d portfolio`).
+
+## Chạy test
+
+```powershell
+docker compose run --rm backend pytest -q
+```
+
+## Sao lưu
+
+```powershell
+docker compose exec -T db pg_dump -U portfolio portfolio > backup.sql
+```
+
+Ảnh chân dung nằm trong volume `uploads` (tải lại được từ trang quản lý).
+
+## Bảo mật cần nhớ
+
+- `.env` chứa hash mật khẩu và khoá phiên: không đưa vào Git (đã có trong `.gitignore`).
+- Cơ sở dữ liệu không mở cổng ra máy; chỉ backend nói chuyện được với nó.
+- Khi đưa lên mạng thật: dùng HTTPS và đặt `SESSION_COOKIE_SECURE=True` cho cookie đăng nhập.
+- Các giai đoạn sau (theo dõi ứng tuyển, kho CV, nhập kết quả jobfit-graph, gợi ý tình trạng từ email) nằm trong `docs/superpowers/specs/`.
