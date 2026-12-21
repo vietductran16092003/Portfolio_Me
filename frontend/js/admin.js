@@ -135,17 +135,37 @@ function itemEditor(spec, item) {
     btn("↓ Xuống", () => move(item.id, "down")),
     btn("Xoá mục này", async () => {
       if (!confirm("Xoá mục này?")) return;
-      try { await api("DELETE", "/api/admin/items/" + item.id); open.delete("i" + item.id); await load(); flash("Đã xoá"); }
-      catch (e) { showError(e); }
+      try {
+        await api("DELETE", "/api/admin/items/" + item.id);
+        const { arr, index } = locate(item.id);
+        arr.splice(index, 1);
+        open.delete("i" + item.id);
+        render(); // dựng lại từ `content` để giữ nguyên chỉnh sửa dở ở các mục khác
+        flash("Đã xoá");
+      } catch (e) { showError(e); }
     }, "danger"),
   );
   d.append(tools);
   return d;
 }
 
+// Tìm mảng chứa mục có id này trong `content`.
+function locate(id) {
+  for (const spec of KINDS) {
+    const arr = content[spec.group], index = arr.findIndex(x => x.id === id);
+    if (index >= 0) return { arr, index };
+  }
+}
+
+// Đổi thứ tự ngay trên `content` (không tải lại từ server) để không mất chỉnh sửa chưa lưu.
 async function move(id, direction) {
-  try { await api("POST", `/api/admin/items/${id}/move`, { direction }); await load(); }
-  catch (e) { showError(e); }
+  try {
+    await api("POST", `/api/admin/items/${id}/move`, { direction });
+    const { arr, index } = locate(id);
+    const j = direction === "up" ? index - 1 : index + 1;
+    if (j >= 0 && j < arr.length) [arr[index], arr[j]] = [arr[j], arr[index]];
+    render();
+  } catch (e) { showError(e); }
 }
 
 function groupEditor(spec) {
@@ -159,7 +179,8 @@ function groupEditor(spec) {
     try {
       const { id } = await api("POST", "/api/admin/items/" + spec.kind, blank);
       open.add("g" + spec.kind); open.add("i" + id);
-      await load();
+      content[spec.group].push({ id, ...blank });
+      render();
     } catch (e) { showError(e); }
   }, "add"));
   return g;
@@ -190,7 +211,7 @@ function photoEditor() {
     img.src = "/api/photo?t=" + Date.now();
     img.alt = "Ảnh hiện tại";
     box.append(img, btn("Xoá ảnh", async () => {
-      try { await api("DELETE", "/api/admin/photo"); await load(); flash("Đã xoá ảnh"); } catch (e) { showError(e); }
+      try { await api("DELETE", "/api/admin/photo"); content.info.hasPhoto = false; render(); flash("Đã xoá ảnh"); } catch (e) { showError(e); }
     }));
   }
   const f = h("input");
@@ -200,7 +221,7 @@ function photoEditor() {
     if (!f.files[0]) return;
     const fd = new FormData();
     fd.append("file", f.files[0]);
-    try { await api("POST", "/api/admin/photo", fd); await load(); flash("Đã tải ảnh lên"); }
+    try { await api("POST", "/api/admin/photo", fd); content.info.hasPhoto = true; render(); flash("Đã tải ảnh lên"); }
     catch (e) { showError(e); f.value = ""; }
   };
   box.append(f);

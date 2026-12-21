@@ -32,3 +32,8 @@ def test_both_empty_gives_empty():
 def test_list_of_objects():
     data = [{"label": {"vi": "a", "en": "b"}}, {"label": {"vi": "c", "en": ""}}]
     assert localize(data, "en") == [{"label": "b"}, {"label": "c"}]
+
+
+def test_english_only_cell_shows_on_vietnamese_page():
+    assert localize({"vi": "", "en": "Hello"}, "vi") == "Hello"
+    assert localize({"vi": [], "en": ["a"]}, "vi") == ["a"]

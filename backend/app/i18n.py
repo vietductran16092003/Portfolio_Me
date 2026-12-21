@@ -21,7 +21,7 @@ def localize(value, lang: str):
         return [localize(x, lang) for x in value]
     if isinstance(value, dict):
         if _is_bilingual(value):
-            for code in (lang, "vi"):
+            for code in (lang, "vi", "en"):  # ưu tiên ngôn ngữ chọn, rồi tiếng Việt, rồi tiếng Anh
                 if _has_content(value.get(code)):
                     return value[code]
             sample = value.get("vi", value.get("en"))

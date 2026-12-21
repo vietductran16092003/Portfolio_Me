@@ -14,7 +14,7 @@ function localize(value, lang) {
   if (Array.isArray(value)) return value.map(x => localize(x, lang));
   if (value && typeof value === "object") {
     if (isCell(value)) {
-      for (const code of [lang, "vi"]) if (hasContent(value[code])) return value[code];
+      for (const code of [lang, "vi", "en"]) if (hasContent(value[code])) return value[code];
       return Array.isArray(value.vi ?? value.en) ? [] : "";
     }
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localize(v, lang)]));
