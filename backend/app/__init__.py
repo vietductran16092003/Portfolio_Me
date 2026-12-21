@@ -24,9 +24,9 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.before_request
     def require_json_body():
-        # POST/PUT phải là JSON (riêng tải ảnh dùng multipart)
+        # POST/PUT phải là JSON (riêng tải ảnh và tải CV dùng multipart)
         if request.method in ("POST", "PUT") and not (
-            request.is_json or request.path == "/api/admin/photo"
+            request.is_json or request.path in ("/api/admin/photo", "/api/admin/cv")
         ):
             return jsonify(error="unsupported_media_type"), 415
 
@@ -34,11 +34,12 @@ def create_app(test_config: dict | None = None) -> Flask:
     def health():
         return jsonify(ok=True)
 
-    from .routes import admin_content, applications, auth_routes, photo, portfolio
+    from .routes import admin_content, applications, auth_routes, cv, photo, portfolio
     app.register_blueprint(portfolio.bp)
     app.register_blueprint(auth_routes.bp)
     app.register_blueprint(admin_content.bp)
     app.register_blueprint(photo.bp)
     app.register_blueprint(applications.bp)
+    app.register_blueprint(cv.bp)
 
     return app
