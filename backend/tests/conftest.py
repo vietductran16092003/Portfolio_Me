@@ -53,3 +53,12 @@ def app(make_app):
 @pytest.fixture
 def client(app):
     return app.test_client()
+
+
+@pytest.fixture
+def admin_client(make_app):
+    """Client đã đăng nhập với mật khẩu "mat-khau-thu"."""
+    from werkzeug.security import generate_password_hash
+    c = make_app(ADMIN_PASSWORD_HASH=generate_password_hash("mat-khau-thu")).test_client()
+    assert c.post("/api/login", json={"password": "mat-khau-thu"}).status_code == 200
+    return c
