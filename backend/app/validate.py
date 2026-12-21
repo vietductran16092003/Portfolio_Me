@@ -81,6 +81,17 @@ def _valid_date(value) -> bool:
     return True
 
 
+def _storable(text: str) -> bool:
+    """PostgreSQL không lưu được ký tự NUL, và ký tự surrogate lẻ không mã hoá được sang UTF-8."""
+    if "\x00" in text:
+        return False
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def validate_application(data, *, creating: bool = False) -> list[str]:
     """Kiểm tra dữ liệu một lần ứng tuyển. Luôn trả danh sách lỗi, không bao giờ ném ngoại lệ."""
     if not isinstance(data, dict):
@@ -92,6 +103,8 @@ def validate_application(data, *, creating: bool = False) -> list[str]:
         value = data[field]
         if not isinstance(value, str):
             errors.append(f"{field} phải là chữ")
+        elif not _storable(value):
+            errors.append(f"{field} chứa ký tự không hợp lệ")
         elif len(value.strip()) > limit:
             errors.append(f"{field} quá dài (tối đa {limit} ký tự)")
     title = data.get("title")

@@ -1,4 +1,5 @@
 """Truy cập PostgreSQL bằng SQL thuần. Mọi truy vấn đi qua hàm run()."""
+import contextlib
 import os
 
 import psycopg
@@ -24,3 +25,14 @@ def run(sql: str, params: tuple | dict = (), fetch: str = "all"):
         if fetch == "none":
             return None
         return cur.fetchone() if fetch == "one" else cur.fetchall()
+
+
+@contextlib.contextmanager
+def transaction():
+    """Một kết nối, một giao dịch: nhiều câu SQL cùng thành công hoặc cùng bị huỷ.
+
+    with transaction() as conn:
+        conn.execute("...", params).fetchone()
+    """
+    with psycopg.connect(_url(), row_factory=dict_row) as conn:  # thoát bình thường = commit, có lỗi = rollback
+        yield conn

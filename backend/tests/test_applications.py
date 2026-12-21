@@ -163,3 +163,37 @@ def test_public_api_has_no_applications(admin_client):
     body = anonymous.get("/api/portfolio").get_data(as_text=True)
     assert "Bí mật" not in body and "applications" not in body
     assert anonymous.get(BASE).status_code == 401
+
+
+@pytest.mark.parametrize("bad", ["a\x00b", "\ud800", "\ud83d"])
+@pytest.mark.parametrize("field", ["title", "company", "link", "notes"])
+def test_nul_and_lone_surrogate_are_400_not_500(admin_client, field, bad):
+    value = "https://a.b/" + bad if field == "link" else bad
+    body = {"title": "ok", field: value}
+    r = admin_client.post(BASE, json=body)
+    assert r.status_code == 400
+    app_id = create(admin_client)
+    assert admin_client.put(f"{BASE}/{app_id}", json={field: value}).status_code == 400
+
+
+def test_failed_create_leaves_no_row(admin_client, monkeypatch):
+    def boom():
+        raise RuntimeError("giữa chừng")
+    monkeypatch.setattr("app.routes.applications.today_vn", boom)
+    with pytest.raises(RuntimeError):
+        admin_client.post(BASE, json={"title": "A", "status": "Đã nộp"})
+    monkeypatch.undo()
+    assert listing(admin_client) == []
+
+
+def test_failed_status_change_changes_nothing(admin_client, monkeypatch):
+    app_id = create(admin_client)
+
+    def boom():
+        raise RuntimeError("giữa chừng")
+    monkeypatch.setattr("app.routes.applications.today_vn", boom)
+    with pytest.raises(RuntimeError):
+        admin_client.post(f"{BASE}/{app_id}/status", json={"status": "Đã nộp"})
+    monkeypatch.undo()
+    assert listing(admin_client)[0]["status"] == "Đã lưu"
+    assert len(history(admin_client, app_id)) == 1

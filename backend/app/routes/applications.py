@@ -5,7 +5,7 @@ from flask import Blueprint, jsonify, request
 
 from ..auth import login_required
 from ..dates import deadline_state, today_vn
-from ..db import run
+from ..db import run, transaction
 from ..statuses import DEFAULT_STATUS, STATUSES
 from ..validate import clean_application, validate_application
 
@@ -31,14 +31,14 @@ def _params(cleaned: dict) -> dict:
     return {k: (datetime.date.fromisoformat(v) if k in DATE_FIELDS and v else v) for k, v in cleaned.items()}
 
 
-def _apply_status(application_id: int, old: str | None, new: str) -> None:
-    """Đổi tình trạng, ghi một dòng lịch sử, và điền ngày nộp (nếu còn trống) khi chuyển sang Đã nộp."""
-    run("UPDATE applications SET status = %s WHERE id = %s", (new, application_id), fetch="none")
-    run("INSERT INTO application_status_history (application_id, old_status, new_status, source) "
-        "VALUES (%s, %s, %s, 'manual')", (application_id, old, new), fetch="none")
-    if new == "Đã nộp":
-        run("UPDATE applications SET applied_date = COALESCE(applied_date, %s) WHERE id = %s",
-            (today_vn(), application_id), fetch="none")
+def _apply_status(conn, application_id: int, old: str | None, new: str) -> None:
+    """Đổi tình trạng, ghi một dòng lịch sử, và điền ngày nộp (nếu còn trống) khi chuyển sang Đã nộp.
+    Dùng chung một kết nối `conn` nên cả ba việc cùng thành công hoặc cùng bị huỷ."""
+    applied_date = today_vn() if new == "Đã nộp" else None
+    conn.execute("UPDATE applications SET status = %s, applied_date = COALESCE(applied_date, %s) WHERE id = %s",
+                 (new, applied_date, application_id))
+    conn.execute("INSERT INTO application_status_history (application_id, old_status, new_status, source) "
+                 "VALUES (%s, %s, %s, 'manual')", (application_id, old, new))
 
 
 def _get(application_id: int):
@@ -72,9 +72,10 @@ def create_application():
     fields = _params(clean_application(data))
     status = fields.pop("status", DEFAULT_STATUS)
     columns = list(fields)
-    row = run(f"INSERT INTO applications ({', '.join(columns)}) VALUES ({', '.join('%(' + c + ')s' for c in columns)}) "
-              "RETURNING id", fields, fetch="one")
-    _apply_status(row["id"], None, status)
+    with transaction() as conn:
+        row = conn.execute(f"INSERT INTO applications ({', '.join(columns)}) "
+                           f"VALUES ({', '.join('%(' + c + ')s' for c in columns)}) RETURNING id", fields).fetchone()
+        _apply_status(conn, row["id"], None, status)
     return jsonify(id=row["id"])
 
 
@@ -111,11 +112,13 @@ def change_status(application_id):
     new = data.get("status") if isinstance(data, dict) else None
     if not isinstance(new, str) or new not in STATUSES:
         return _errors(["Tình trạng không hợp lệ"])
-    current = _get(application_id)
-    if not current:
-        return jsonify(error="not_found"), 404
-    if new != current["status"]:  # đặt lại đúng tình trạng hiện tại thì không ghi gì
-        _apply_status(application_id, current["status"], new)
+    with transaction() as conn:
+        # khoá dòng này để hai lần bấm gần nhau không cùng đọc một tình trạng cũ
+        current = conn.execute("SELECT status FROM applications WHERE id = %s FOR UPDATE", (application_id,)).fetchone()
+        if not current:
+            return jsonify(error="not_found"), 404
+        if new != current["status"]:  # đặt lại đúng tình trạng hiện tại thì không ghi gì
+            _apply_status(conn, application_id, current["status"], new)
     return jsonify(_serialize(_get(application_id)))
 
 
