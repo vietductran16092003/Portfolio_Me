@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho CV</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <b>Kho CV</b>
+  <a class="btn" href="/admin/">← Quản lý nội dung</a>
+  <a class="btn" href="/admin/applications.html">Theo dõi ứng tuyển</a>
+  <button type="button" id="logout">Đăng xuất</button>
+</div></div>
+<main class="wrap">
+  <section class="editor">
+    <h2>Tải CV lên</h2>
+    <p class="help">Chỉ nhận PDF hoặc Word (.docx), tối đa 5 MB. Tải bản mới là một dòng mới; bản cũ không được giữ lại.</p>
+    <div class="field"><div class="lbl">File</div><input type="file" id="u-file" accept=".pdf,.docx"></div>
+    <div class="field"><div class="lbl">Tên (để trống thì lấy theo tên file)</div><input type="text" id="u-name"></div>
+    <div class="field"><div class="lbl">Ghi chú</div><input type="text" id="u-note"></div>
+    <div class="tools"><button type="button" class="main" id="upload">Tải lên</button></div>
+  </section>
+
+  <div class="tablewrap">
+    <table id="list">
+      <thead><tr><th>Tên</th><th>Ghi chú</th><th>Loại</th><th>Dung lượng</th><th>Ngày tải</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="help" id="empty" hidden>Chưa có CV nào.</p>
+</main>
+<div id="msg" role="status"></div>
+<script src="/js/api.js"></script>
+<script src="/js/cv.js"></script>
+</body>
+</html>
