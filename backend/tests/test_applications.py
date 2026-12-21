@@ -153,7 +153,7 @@ def test_item_shape(admin_client):
            deadline="2026-12-31", notes="n")
     item = listing(admin_client)[0]
     assert set(item) == {"id", "title", "company", "link", "posted_date", "deadline", "applied_date",
-                         "status", "notes", "created_at", "deadline_state"}
+                         "status", "notes", "created_at", "deadline_state", "cv_file_id"}
     assert item["posted_date"] == "2026-12-01" and item["applied_date"] is None and isinstance(item["created_at"], str)
 
 

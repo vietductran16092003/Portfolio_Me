@@ -4,6 +4,7 @@ const BASE = "/api/admin/applications";
 const STATUSES = ["Đã lưu", "Đã nộp", "Đang xét", "Phỏng vấn", "Offer", "Từ chối", "Rút"];
 const FIELDS = ["title", "company", "link", "posted_date", "deadline", "applied_date", "notes"];
 
+let cvs = []; // danh sách CV để chọn và hiện tên; rỗng nếu không tải được
 let current = null; // job đang mở trong khung chỉnh sửa; null khi đang thêm mới
 const $ = id => document.getElementById(id);
 
@@ -35,6 +36,18 @@ function fillSelect(select, options) {
   options.forEach(([value, label]) => { const o = h("option", label); o.value = value; select.append(o); });
 }
 
+// ---- kho CV ----
+// Tên CV; nếu danh sách CV chưa có id này (không tải được, hoặc CV mới thêm ở tab khác) thì hiện "CV #id" chứ không ẩn đi
+const cvName = id => (cvs.find(c => c.id === id) || {}).name || `CV #${id}`;
+
+async function loadCvs() {
+  try { cvs = await api("GET", "/api/admin/cv"); }
+  catch (e) { cvs = []; flash("Không tải được kho CV: chưa chọn được CV", false); }
+  const select = $("f-cv_file_id");
+  select.replaceChildren();
+  fillSelect(select, [["", "— chưa chọn —"], ...cvs.map(c => [String(c.id), c.name])]);
+}
+
 // ---- danh sách ----
 async function loadList() {
   const query = new URLSearchParams({ sort: $("sort").value });
@@ -54,7 +67,8 @@ function row(item) {
   if (item.deadline_state === "soon") { deadline.textContent += " ⚠"; deadline.className = "soon"; }
   if (item.deadline_state === "overdue") { deadline.textContent += " — Quá hạn"; deadline.className = "overdue"; }
   tr.append(h("td", item.title), h("td", item.company || "—"), h("td", fmtDate(item.posted_date)),
-            deadline, h("td", fmtDate(item.applied_date)), h("td", item.status));
+            deadline, h("td", fmtDate(item.applied_date)), h("td", item.status),
+            h("td", (item.cv_file_id && cvName(item.cv_file_id)) || "—"));
   tr.onclick = () => openEditor(item);
   tr.onkeydown = e => { if (e.key === "Enter") openEditor(item); };
   return tr;
@@ -67,6 +81,11 @@ async function openEditor(item) {
   $("editorTitle").textContent = item ? "Sửa: " + item.title : "Thêm một nơi ứng tuyển";
   FIELDS.forEach(f => { $("f-" + f).value = (item && item[f]) || ""; });
   $("f-status").value = item ? item.status : STATUSES[0];
+  const cvSelect = $("f-cv_file_id");
+  const cvId = item && item.cv_file_id ? String(item.cv_file_id) : "";
+  // CV của job không có trong danh sách chọn: thêm lựa chọn tạm, nếu không Lưu sẽ âm thầm bỏ liên kết CV
+  if (cvId && ![...cvSelect.options].some(o => o.value === cvId)) fillSelect(cvSelect, [[cvId, cvName(item.cv_file_id)]]);
+  cvSelect.value = cvId;
   $("delete").hidden = !item;
   $("historyBox").hidden = !item;
   const link = $("openLink");
@@ -91,6 +110,7 @@ function closeEditor() {
 
 async function save() {
   const body = Object.fromEntries(FIELDS.map(f => [f, $("f-" + f).value]));
+  body.cv_file_id = $("f-cv_file_id").value ? Number($("f-cv_file_id").value) : ""; // "" nghĩa là bỏ chọn; backend chỉ nhận số nguyên
   const status = $("f-status").value;
   try {
     let id;
@@ -126,4 +146,4 @@ $("save").onclick = save;
 $("delete").onclick = remove;
 $("close").onclick = closeEditor;
 $("logout").onclick = async () => { await api("POST", "/api/logout"); location.href = "/login.html"; };
-loadList().catch(showError);
+loadCvs().then(loadList).catch(showError);

@@ -10,6 +10,7 @@
 <div class="bar"><div class="wrap">
   <b>Theo dõi ứng tuyển</b>
   <a class="btn" href="/admin/">← Quản lý nội dung</a>
+  <a class="btn" href="/admin/cv.html">Kho CV</a>
   <button type="button" id="logout">Đăng xuất</button>
 </div></div>
 <main class="wrap">
@@ -23,7 +24,7 @@
 
   <div class="tablewrap">
     <table id="list">
-      <thead><tr><th>Tên job</th><th>Công ty</th><th>Đăng</th><th>Hạn nộp</th><th>Đã nộp</th><th>Tình trạng</th></tr></thead>
+      <thead><tr><th>Tên job</th><th>Công ty</th><th>Đăng</th><th>Hạn nộp</th><th>Đã nộp</th><th>Tình trạng</th><th>CV</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -40,6 +41,7 @@
       <div class="field"><div class="lbl">Ngày nộp</div><input type="date" id="f-applied_date"></div>
     </div>
     <div class="field"><div class="lbl">Tình trạng</div><select id="f-status"></select></div>
+    <div class="field"><div class="lbl">CV đã dùng</div><select id="f-cv_file_id"></select></div>
     <div class="field"><div class="lbl">Ghi chú</div><textarea id="f-notes" rows="3"></textarea></div>
     <div class="tools">
       <button type="button" class="main" id="save">Lưu</button>

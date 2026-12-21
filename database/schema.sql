@@ -44,3 +44,17 @@ CREATE TABLE IF NOT EXISTS application_status_history (
 );
 
 CREATE INDEX IF NOT EXISTS application_history_app_time ON application_status_history (application_id, changed_at);
+
+-- Kho CV (giai đoạn 2b). File thật nằm trong UPLOAD_DIR/cv/<stored_name>; bảng này chỉ giữ thông tin.
+CREATE TABLE IF NOT EXISTS cv_files (
+    id          serial PRIMARY KEY,
+    name        text NOT NULL,
+    note        text NOT NULL DEFAULT '',
+    kind        text NOT NULL CHECK (kind IN ('pdf', 'docx')),
+    size        int NOT NULL,
+    stored_name text NOT NULL UNIQUE,
+    uploaded_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Xoá một CV thì job đang dùng nó về "chưa chọn", không xoá job.
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS cv_file_id int REFERENCES cv_files(id) ON DELETE SET NULL;

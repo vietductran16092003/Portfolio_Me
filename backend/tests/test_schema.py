@@ -50,3 +50,25 @@ def test_cascade_deletes_history(clean_db):
         conn.execute("INSERT INTO application_status_history (application_id, new_status) VALUES (%s, 'Đã lưu')", (app_id,))
         conn.execute("DELETE FROM applications WHERE id = %s", (app_id,))
         assert conn.execute("SELECT count(*) FROM application_status_history").fetchone()[0] == 0
+
+
+def test_cv_files_table_and_fk_set_null(clean_db):
+    with psycopg.connect(TEST_URL, autocommit=True) as conn:
+        cv = conn.execute("INSERT INTO cv_files (name, kind, size, stored_name) VALUES ('CV', 'pdf', 1, 'abc') RETURNING id").fetchone()[0]
+        app_id = conn.execute("INSERT INTO applications (title, cv_file_id) VALUES ('x', %s) RETURNING id", (cv,)).fetchone()[0]
+        conn.execute("DELETE FROM cv_files WHERE id = %s", (cv,))
+        assert conn.execute("SELECT cv_file_id FROM applications WHERE id = %s", (app_id,)).fetchone()[0] is None
+
+
+def test_cv_kind_check(clean_db):
+    with psycopg.connect(TEST_URL) as conn, pytest.raises(psycopg.errors.CheckViolation):
+        conn.execute("INSERT INTO cv_files (name, kind, size, stored_name) VALUES ('CV', 'exe', 1, 'abc')")
+
+
+def test_apply_schema_adds_cv_column_to_existing_applications():
+    with psycopg.connect(TEST_URL, autocommit=True) as conn:
+        conn.execute("ALTER TABLE applications DROP COLUMN IF EXISTS cv_file_id")
+    apply_schema(TEST_URL)
+    with psycopg.connect(TEST_URL) as conn:
+        cols = {r[0] for r in conn.execute("SELECT column_name FROM information_schema.columns WHERE table_name = 'applications'")}
+    assert "cv_file_id" in cols
