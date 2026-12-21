@@ -17,3 +17,30 @@ CREATE TABLE IF NOT EXISTS items (
 );
 
 CREATE INDEX IF NOT EXISTS items_kind_position ON items (kind, position);
+
+-- Theo dõi ứng tuyển (giai đoạn 2a). Chỉ chủ trang truy cập, không có route công khai.
+CREATE TABLE IF NOT EXISTS applications (
+    id           serial PRIMARY KEY,
+    title        text NOT NULL,
+    company      text NOT NULL DEFAULT '',
+    link         text NOT NULL DEFAULT '',
+    posted_date  date,
+    deadline     date,
+    applied_date date,
+    status       text NOT NULL DEFAULT 'Đã lưu'
+                 CHECK (status IN ('Đã lưu', 'Đã nộp', 'Đang xét', 'Phỏng vấn', 'Offer', 'Từ chối', 'Rút')),
+    notes        text NOT NULL DEFAULT '',
+    created_at   timestamptz NOT NULL DEFAULT now()
+);
+
+-- Mỗi lần đổi tình trạng ghi một dòng; old_status NULL nghĩa là lúc tạo.
+CREATE TABLE IF NOT EXISTS application_status_history (
+    id             serial PRIMARY KEY,
+    application_id int NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
+    old_status     text,
+    new_status     text NOT NULL,
+    changed_at     timestamptz NOT NULL DEFAULT now(),
+    source         text NOT NULL DEFAULT 'manual'
+);
+
+CREATE INDEX IF NOT EXISTS application_history_app_time ON application_status_history (application_id, changed_at);
