@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi ứng tuyển</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <b>Theo dõi ứng tuyển</b>
+  <a class="btn" href="/admin/">← Quản lý nội dung</a>
+  <button type="button" id="logout">Đăng xuất</button>
+</div></div>
+<main class="wrap">
+  <div class="toolbar">
+    <label>Lọc <select id="filter"></select></label>
+    <label>Sắp xếp
+      <select id="sort"><option value="deadline">Hạn nộp</option><option value="created">Mới thêm</option></select>
+    </label>
+    <button type="button" class="main" id="add">+ Thêm</button>
+  </div>
+
+  <div class="tablewrap">
+    <table id="list">
+      <thead><tr><th>Tên job</th><th>Công ty</th><th>Đăng</th><th>Hạn nộp</th><th>Đã nộp</th><th>Tình trạng</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="help" id="empty" hidden>Chưa có mục nào. Bấm "+ Thêm" để ghi lại nơi bạn ứng tuyển.</p>
+
+  <section id="editor" class="editor" hidden>
+    <h2 id="editorTitle"></h2>
+    <div class="field"><div class="lbl">Tên job</div><input type="text" id="f-title"></div>
+    <div class="field"><div class="lbl">Công ty</div><input type="text" id="f-company"></div>
+    <div class="field"><div class="lbl">Link tin tuyển dụng</div><input type="text" id="f-link"> <a id="openLink" target="_blank" rel="noopener" hidden>Mở tin</a></div>
+    <div class="dates">
+      <div class="field"><div class="lbl">Ngày đăng tin</div><input type="date" id="f-posted_date"></div>
+      <div class="field"><div class="lbl">Hạn nộp</div><input type="date" id="f-deadline"></div>
+      <div class="field"><div class="lbl">Ngày nộp</div><input type="date" id="f-applied_date"></div>
+    </div>
+    <div class="field"><div class="lbl">Tình trạng</div><select id="f-status"></select></div>
+    <div class="field"><div class="lbl">Ghi chú</div><textarea id="f-notes" rows="3"></textarea></div>
+    <div class="tools">
+      <button type="button" class="main" id="save">Lưu</button>
+      <button type="button" class="danger" id="delete">Xoá</button>
+      <button type="button" id="close">Đóng</button>
+    </div>
+    <div id="historyBox"><h3>Lịch sử tình trạng</h3><ul id="history"></ul></div>
+  </section>
+</main>
+<div id="msg" role="status"></div>
+<script src="/js/api.js"></script>
+<script src="/js/applications.js"></script>
+</body>
+</html>

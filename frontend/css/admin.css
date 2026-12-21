@@ -30,3 +30,18 @@ textarea{resize:vertical}
 .login button{margin-top:12px;width:100%}
 .banner{background:var(--warn);color:#fff;text-align:center;padding:6px;font-size:14px;position:sticky;top:0;z-index:9}
 .add{margin-top:12px}
+.toolbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.toolbar label{color:var(--mute)}
+select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=date]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-size:13px}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr:focus{background:var(--bg);outline:none}
+td.soon{color:var(--warn);font-weight:600}td.overdue{color:#b91c1c;font-weight:600}
+.editor{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0}
+.editor h2{font-size:18px}.editor h3{font-size:15px;margin-top:18px}
+.editor ul{padding-left:20px;color:var(--mute)}
+.dates{display:flex;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
