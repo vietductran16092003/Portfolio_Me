@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<form class="login" id="form">
+  <h1>Đăng nhập quản lý</h1>
+  <label class="lbl" for="pw">Mật khẩu</label>
+  <input type="password" id="pw" autocomplete="current-password" autofocus required>
+  <p class="warn" id="err" role="alert"></p>
+  <button class="main" type="submit">Đăng nhập</button>
+</form>
+<script src="/js/api.js"></script>
+<script>
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  err.textContent = "";
+  try {
+    await api("POST", "/api/login", { password: document.getElementById("pw").value });
+    location.href = "/admin/";
+  } catch (x) {
+    err.textContent = x.status === 429 ? "Thử sai quá nhiều lần, hãy đợi ít phút" : "Mật khẩu không đúng";
+  }
+};
+</script>
+</body>
+</html>

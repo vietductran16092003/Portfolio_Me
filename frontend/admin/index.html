@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý nội dung</title>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <b>Quản lý nội dung</b>
+  <button type="button" id="prevVi">Xem trước (VI)</button>
+  <button type="button" id="prevEn">Xem trước (EN)</button>
+  <a class="btn" href="/" target="_blank" rel="noopener">Xem trang công khai</a>
+  <button type="button" id="logout">Đăng xuất</button>
+</div></div>
+<main class="wrap">
+  <p class="help">Sửa nội dung rồi bấm <b>Lưu</b> ở từng mục: trang công khai đổi ngay. Mỗi ô chữ có hai bản: tiếng Việt và English. Thiếu bản English thì trang hiện bản tiếng Việt. "Xem trước" hiện cả những chỗ chưa lưu.</p>
+  <div id="form"></div>
+</main>
+<div id="msg" role="status"></div>
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem trước</title>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="banner">Bản xem trước, chưa lưu</div>
+<div id="app"></div>
+<script src="/js/i18n.js"></script>
+<script src="/js/render.js"></script>
+<script>
+// Dựng trang từ bản nháp mà trang quản lý để trong localStorage (không gọi API).
+const app = document.getElementById("app");
+let draft = null;
+try { draft = JSON.parse(localStorage.getItem("preview")); } catch (e) { /* bỏ qua */ }
+
+function show() {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  if (!draft) { app.replaceChildren(el("p", "Chưa có bản nháp. Hãy mở từ trang quản lý.", "error")); return; }
+  renderPortfolio(localize(draft, lang), app, l => { setLang(l); show(); });
+}
+loadUi().then(show);
+</script>
+</body>
+</html>
