@@ -24,6 +24,7 @@ function localize(value, lang) {
 
 // ---- dựng DOM ----
 const SKELETON = `
+<a class="skip" href="#main" data-t="skipLink"></a>
 <nav><div class="wrap">
   <a href="#roles" data-t="navRoles"></a><a href="#featured" data-t="navFeatured"></a><a href="#more" data-t="navMore"></a>
   <a href="#experience" data-t="navExperience"></a><a href="#contact" data-t="navContact"></a>
@@ -33,7 +34,7 @@ const SKELETON = `
   <div class="reveal"><p class="hello" id="hello"></p><h1 id="name"></h1><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div></div>
   <div class="avatar reveal" id="avatar"></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="stats reveal" id="stats"></div>
   <section id="roles"><h2 data-t="rolesTitle"></h2><p class="sub" data-t="rolesSub"></p><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></section>
   <section id="featured"><h2 data-t="featuredTitle"></h2><p class="sub" data-t="featuredSub"></p><div id="feats"></div></section>

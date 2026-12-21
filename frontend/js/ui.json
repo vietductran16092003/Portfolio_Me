@@ -1,5 +1,6 @@
 {
   "vi": {
+    "skipLink": "Bỏ qua tới nội dung",
     "navRoles": "Vị trí phù hợp",
     "navFeatured": "Dự án nổi bật",
     "navMore": "Dự án khác",
@@ -26,6 +27,7 @@
     "pageTitleSuffix": "Portfolio"
   },
   "en": {
+    "skipLink": "Skip to content",
     "navRoles": "Roles",
     "navFeatured": "Featured projects",
     "navMore": "More projects",
