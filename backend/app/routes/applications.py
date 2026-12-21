@@ -102,3 +102,28 @@ def delete_application(application_id):
     if not run("DELETE FROM applications WHERE id = %s RETURNING id", (application_id,), fetch="one"):
         return jsonify(error="not_found"), 404
     return jsonify(ok=True)
+
+
+@bp.post("/<int:application_id>/status")
+@login_required
+def change_status(application_id):
+    data = request.get_json(silent=True)
+    new = data.get("status") if isinstance(data, dict) else None
+    if not isinstance(new, str) or new not in STATUSES:
+        return _errors(["Tình trạng không hợp lệ"])
+    current = _get(application_id)
+    if not current:
+        return jsonify(error="not_found"), 404
+    if new != current["status"]:  # đặt lại đúng tình trạng hiện tại thì không ghi gì
+        _apply_status(application_id, current["status"], new)
+    return jsonify(_serialize(_get(application_id)))
+
+
+@bp.get("/<int:application_id>/history")
+@login_required
+def history(application_id):
+    if not _get(application_id):
+        return jsonify(error="not_found"), 404
+    rows = run("SELECT old_status, new_status, changed_at, source FROM application_status_history "
+               "WHERE application_id = %s ORDER BY changed_at DESC, id DESC", (application_id,))
+    return jsonify([{**r, "changed_at": r["changed_at"].isoformat()} for r in rows])
