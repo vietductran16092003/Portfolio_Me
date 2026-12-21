@@ -28,7 +28,12 @@ async function show() {
 
 function switchLang(lang) {
   setLang(lang);
-  show();
+  // Đổi ngôn ngữ mượt: trình duyệt chụp trang cũ rồi mờ dần sang trang mới (nơi nào không hỗ trợ thì đổi ngay).
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => show());
+  } else {
+    show();
+  }
 }
 
 loadUi().then(show).catch(() => app.replaceChildren(el("p", "Không tải được nội dung / Couldn't load the content.", "error")));

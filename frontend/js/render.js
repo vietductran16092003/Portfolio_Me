@@ -92,7 +92,9 @@ function renderPortfolio(data, root, onLang) {
     const d = directions[i]; if (!d) return;
     const g = el("div", "", "proofs");
     (d.proof || []).forEach((x, k) => { const c = el("div", "", "proof"); c.append(el("b", "0" + (k + 1)), el("span", x)); g.append(c); });
-    $("panel").replaceChildren(el("p", d.text), g, tagsEl(d.tags));
+    const panel = $("panel");
+    panel.replaceChildren(el("p", d.text), g, tagsEl(d.tags));
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); // phát lại hiệu ứng mờ dần khi đổi tab
     [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
   }
   directions.forEach((d, i) => { const b = el("button", d.title); b.setAttribute("role", "tab"); b.onclick = () => pick(i); $("tabs").append(b); });
@@ -122,4 +124,55 @@ function renderPortfolio(data, root, onLang) {
   [info.email ? link(t("sendEmail"), "mailto:" + info.email, "btn main") : null, link(t("github"), info.github, "btn")]
     .forEach(a => a && $("cta").append(a));
   $("foot").textContent = name + (info.email ? " · " + info.email : "");
+  setupMotion(root);
+}
+
+// ---- chuyển động: hiện dần khi cuộn tới + đánh dấu phần đang xem trên menu ----
+let motionObservers = [];
+function setupMotion(root) {
+  motionObservers.forEach(o => o.disconnect());
+  motionObservers = [];
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Menu: phần nào đang ở giữa màn hình thì gạch chân mục tương ứng.
+  const links = [...root.querySelectorAll('nav a[href^="#"]')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  root.querySelectorAll("main section[id], main .cta[id]").forEach(s => spy.observe(s));
+  motionObservers.push(spy);
+
+  // Hiện dần: chỉ áp cho phần đang nằm dưới màn hình (phần đã thấy thì giữ nguyên, tránh nhấp nháy khi đổi ngôn ngữ).
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  const groups = new Map();
+  root.querySelectorAll("section>h2, section>.sub, .tabs, .panel, .feature, .mini, .job, .cta, #edu").forEach(item => {
+    if (item.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const i = groups.get(item.parentNode) || 0;
+    groups.set(item.parentNode, i + 1);
+    item.style.setProperty("--d", Math.min(i, 4) * 60 + "ms"); // so le giữa các thẻ cùng nhóm
+    item.classList.add("rv");
+    reveal.observe(item);
+  });
+  motionObservers.push(reveal);
+
+  // Bắt kịp: nhảy xa (bấm menu, cuộn thẳng xuống cuối, tải lại giữa trang) làm các thẻ bị bỏ qua không bao giờ "đi vào" màn hình,
+  // nên khi cuộn, mọi thẻ đã ở trên hoặc trong màn hình đều được hiện, để cuộn ngược lên không thấy khoảng trống.
+  let queued = false;
+  const catchUp = () => {
+    queued = false;
+    root.querySelectorAll(".rv:not(.in)").forEach(x => {
+      if (x.getBoundingClientRect().top < innerHeight * 0.92) { x.classList.add("in"); reveal.unobserve(x); }
+    });
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(catchUp); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  motionObservers.push({ disconnect: () => removeEventListener("scroll", onScroll) });
 }
