@@ -34,10 +34,11 @@ def create_app(test_config: dict | None = None) -> Flask:
     def health():
         return jsonify(ok=True)
 
-    from .routes import admin_content, auth_routes, photo, portfolio
+    from .routes import admin_content, applications, auth_routes, photo, portfolio
     app.register_blueprint(portfolio.bp)
     app.register_blueprint(auth_routes.bp)
     app.register_blueprint(admin_content.bp)
     app.register_blueprint(photo.bp)
+    app.register_blueprint(applications.bp)
 
     return app
