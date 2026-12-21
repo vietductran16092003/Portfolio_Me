@@ -17,6 +17,12 @@ def _schema():
         conn.execute(SCHEMA.read_text(encoding="utf-8"))
 
 
+@pytest.fixture(autouse=True)
+def _reset_throttle():
+    from app.auth import throttle
+    throttle.reset()
+
+
 @pytest.fixture
 def clean_db():
     with psycopg.connect(TEST_URL, autocommit=True) as conn:
