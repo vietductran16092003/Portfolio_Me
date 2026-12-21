@@ -58,8 +58,18 @@ Vào `/admin/applications.html` (có liên kết "Theo dõi ứng tuyển" ở t
 - Đổi sang **Đã nộp** mà ô ngày nộp trống thì tự điền ngày hôm nay (giờ Việt Nam); bạn vẫn sửa được.
 - Job còn ở **Đã lưu** có hạn nộp trong 3 ngày tới (kể cả hôm nay) hiện `⚠`; quá hạn hiện "Quá hạn".
 - Dữ liệu này không bao giờ xuất hiện ở trang công khai; mọi API của nó trả 401 nếu chưa đăng nhập.
-- Bảng mới được tạo tự động mỗi lần backend khởi động (`database/schema.sql` chỉ dùng `CREATE ... IF NOT EXISTS`). Muốn **thêm cột** vào bảng đã có thì sửa `schema.sql` cho máy mới, và chạy tay `ALTER TABLE` trên DB đang dùng.
+- Bảng mới được tạo tự động mỗi lần backend khởi động (`database/schema.sql` chỉ dùng `CREATE ... IF NOT EXISTS`). Muốn **thêm cột** vào bảng đã có thì thêm một dòng `ALTER TABLE ... ADD COLUMN IF NOT EXISTS ...` ở cuối `schema.sql` (như cột `cv_file_id`): máy mới và DB đang chạy đều nhận được khi backend khởi động.
 - Muốn thêm một tình trạng: sửa đủ 3 nơi `backend/app/statuses.py`, `CHECK` trong `database/schema.sql` (cần `ALTER TABLE` trên DB cũ) và `STATUSES` trong `frontend/js/applications.js`.
+
+## Kho CV (chỉ chủ trang)
+
+Vào `/admin/cv.html` (có liên kết "Kho CV" ở trang quản lý và trang theo dõi). Tải lên các bản CV, đặt tên và ghi chú, tải về hoặc xoá khi cần.
+
+- Chỉ nhận **PDF và Word (.docx)**, tối đa **5 MB** mỗi file; loại file được kiểm tra bằng nội dung, không phải đuôi tên.
+- Không giữ phiên bản cũ: tải bản mới là một dòng mới.
+- Ở trang theo dõi ứng tuyển, mỗi job có ô "CV đã dùng". Xoá một CV thì các job đang dùng nó về "chưa chọn", job không bị xoá.
+- File nằm trong volume `uploads` (thư mục `cv/`), bảng `cv_files` chỉ giữ thông tin. **Sao lưu volume này cùng với DB** (xem mục Sao lưu).
+- CV không có đường truy cập công khai: mọi route đều cần đăng nhập.
 
 ## Chạy test
 
@@ -73,11 +83,15 @@ docker compose run --rm backend pytest -q
 docker compose exec -T db pg_dump -U portfolio portfolio > backup.sql
 ```
 
-Ảnh chân dung nằm trong volume `uploads` (tải lại được từ trang quản lý).
+Ảnh chân dung và **các file CV** nằm trong volume `uploads`; ảnh tải lại được từ trang quản lý, còn CV thì không có bản khác, nên cần sao lưu:
+
+```powershell
+docker compose cp backend:/data/uploads ./uploads-backup
+```
 
 ## Bảo mật cần nhớ
 
 - `.env` chứa hash mật khẩu và khoá phiên: không đưa vào Git (đã có trong `.gitignore`).
 - Cơ sở dữ liệu không mở cổng ra máy; chỉ backend nói chuyện được với nó.
 - Khi đưa lên mạng thật: dùng HTTPS và đặt `SESSION_COOKIE_SECURE=True` cho cookie đăng nhập.
-- Các giai đoạn sau (theo dõi ứng tuyển, kho CV, nhập kết quả jobfit-graph, gợi ý tình trạng từ email) nằm trong `docs/superpowers/specs/`.
+- Các giai đoạn sau (nhập kết quả jobfit-graph, gợi ý tình trạng từ email) nằm trong `docs/superpowers/specs/`.
