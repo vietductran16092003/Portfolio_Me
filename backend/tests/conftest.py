@@ -26,7 +26,7 @@ def _reset_throttle():
 @pytest.fixture
 def clean_db():
     with psycopg.connect(TEST_URL, autocommit=True) as conn:
-        conn.execute("TRUNCATE items, site_info, applications, application_status_history RESTART IDENTITY CASCADE")
+        conn.execute("TRUNCATE items, site_info, applications, application_status_history, cv_files RESTART IDENTITY CASCADE")
 
 
 @pytest.fixture
