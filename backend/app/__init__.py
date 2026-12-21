@@ -13,4 +13,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     def health():
         return jsonify(ok=True)
 
+    from .routes import portfolio
+    app.register_blueprint(portfolio.bp)
+
     return app
