@@ -50,6 +50,17 @@ frontend/admin/, login.html, preview.html
 - **Thêm một trường mới cho dự án**: thêm một dòng vào `PROJECT_FIELDS` trong `frontend/js/admin.js` (để sửa được), hiển thị nó trong `frontend/js/render.js`, và nếu cần kiểm tra giá trị thì thêm vào `backend/app/validate.py`. Nội dung nằm dạng JSON trong DB nên không cần đổi `schema.sql`.
 - **Thêm bảng/cột mới**: sửa `database/schema.sql`; với DB đã chạy thì chạy tay lệnh `ALTER`/`CREATE` tương ứng (`docker compose exec db psql -U portfolio -d portfolio`).
 
+## Theo dõi ứng tuyển (chỉ chủ trang)
+
+Vào `/admin/applications.html` (có liên kết "Theo dõi ứng tuyển" ở trang quản lý). Mỗi dòng là một nơi bạn ứng tuyển: tên job, công ty, link, ngày đăng, hạn nộp, ngày nộp, tình trạng, ghi chú.
+
+- 7 tình trạng: Đã lưu, Đã nộp, Đang xét, Phỏng vấn, Offer, Từ chối, Rút. Mỗi lần đổi, hệ thống ghi một dòng lịch sử.
+- Đổi sang **Đã nộp** mà ô ngày nộp trống thì tự điền ngày hôm nay (giờ Việt Nam); bạn vẫn sửa được.
+- Job còn ở **Đã lưu** có hạn nộp trong 3 ngày tới (kể cả hôm nay) hiện `⚠`; quá hạn hiện "Quá hạn".
+- Dữ liệu này không bao giờ xuất hiện ở trang công khai; mọi API của nó trả 401 nếu chưa đăng nhập.
+- Bảng mới được tạo tự động mỗi lần backend khởi động (`database/schema.sql` chỉ dùng `CREATE ... IF NOT EXISTS`). Muốn **thêm cột** vào bảng đã có thì sửa `schema.sql` cho máy mới, và chạy tay `ALTER TABLE` trên DB đang dùng.
+- Muốn thêm một tình trạng: sửa đủ 3 nơi `backend/app/statuses.py`, `CHECK` trong `database/schema.sql` (cần `ALTER TABLE` trên DB cũ) và `STATUSES` trong `frontend/js/applications.js`.
+
 ## Chạy test
 
 ```powershell
