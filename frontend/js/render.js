@@ -29,6 +29,7 @@ const SKELETON = `
   <a href="#roles" data-t="navRoles"></a><a href="#featured" data-t="navFeatured"></a><a href="#more" data-t="navMore"></a>
   <a href="#experience" data-t="navExperience"></a><a href="#contact" data-t="navContact"></a>
   <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></span>
+  <button class="theme-toggle" type="button" aria-pressed="false"></button>
 </div></nav>
 <header class="hero"><div class="wrap">
   <div class="reveal"><p class="hello" id="hello"></p><h1 id="name"></h1><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div></div>
@@ -72,6 +73,25 @@ function renderPortfolio(data, root, onLang) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === getLang()));
     b.onclick = () => onLang && onLang(b.dataset.lang);
   });
+  const themeButton = root.querySelector(".theme-toggle");
+  function syncThemeButton() {
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const label = dark
+      ? (document.documentElement.lang === "en" ? "Switch to light mode" : "Chuyển sang chế độ sáng")
+      : (document.documentElement.lang === "en" ? "Switch to dark mode" : "Chuyển sang chế độ tối");
+    themeButton.textContent = dark ? "☀" : "☾";
+    themeButton.setAttribute("aria-label", label);
+    themeButton.title = label;
+    themeButton.setAttribute("aria-pressed", String(dark));
+  }
+  syncThemeButton();
+  themeButton.onclick = () => {
+    const currentDark = themeButton.getAttribute("aria-pressed") === "true";
+    window.setPortfolioTheme(currentDark ? "light" : "dark");
+    syncThemeButton();
+  };
 
   const name = info.name || "";
   document.title = name + " – " + t("pageTitleSuffix");

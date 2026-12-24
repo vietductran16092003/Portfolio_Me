@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/js/i18n.js"></script>
+<script src="/js/render.js"></script>
+<script>
+// Trang công khai: lấy nội dung từ API theo ngôn ngữ đang chọn rồi dựng trang.
+const app = document.getElementById("app");
+
+async function show() {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  try {
+    const res = await fetch("/data/" + lang + ".json", { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error(res.status);
+    renderPortfolio(await res.json(), app, switchLang);
+  } catch (e) {
+    app.replaceChildren(el("p", t("loadError"), "error"));
+  }
+}
+
+function switchLang(lang) {
+  setLang(lang);
+  // Đổi ngôn ngữ mượt: trình duyệt chụp trang cũ rồi mờ dần sang trang mới (nơi nào không hỗ trợ thì đổi ngay).
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => show());
+  } else {
+    show();
+  }
+}
+
+loadUi().then(show).catch(() => app.replaceChildren(el("p", "Không tải được nội dung / Couldn't load the content.", "error")));
+</script>
+</body>
+</html>
