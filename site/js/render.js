@@ -37,7 +37,7 @@ const SKELETON = `
   <div class="wrap">
     <div class="reveal">
       <div class="who"><div class="avatar" id="avatar"></div><div><p class="status"><b aria-hidden="true"></b><span data-t="openToWork"></span></p><p class="hello" id="hello"></p></div></div>
-      <h1 id="name"></h1><p class="headline" id="headline"></p><ul class="now" id="now"></ul><div class="btns" id="btns"></div>
+      <h1 id="name"></h1><p class="place" id="place"></p><p class="headline" id="headline"></p><ul class="now" id="now"></ul><div class="btns" id="btns"></div>
     </div>
     <aside class="deck" aria-labelledby="deckTitle"><p class="deck-title" id="deckTitle" data-t="deckTitle"></p><ol id="deck"></ol></aside>
     <div class="stats" id="stats"></div>
@@ -55,6 +55,7 @@ const SKELETON = `
 // Biểu tượng cố định (không chứa dữ liệu người dùng).
 const SVG = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
 const ICON_SUN = SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>');
+const ICON_PIN = SVG('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
 const ICON_MOON = SVG('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>');
 
 function el(tag, text, cls) {
@@ -109,7 +110,8 @@ function renderPortfolio(data, root, onLang) {
 
   const name = info.name || "";
   document.title = name + " – " + t("pageTitleSuffix");
-  $("hello").textContent = t("hello") + " · " + (info.location || "");
+  $("hello").textContent = t("hello");
+  if (info.location) { $("place").innerHTML = ICON_PIN; $("place").append(el("span", info.location)); } else $("place").remove();
   $("name").textContent = name;
   $("headline").textContent = info.headline || "";
   (data.experience || []).slice(0, 2).forEach(j => { const li = el("li"); li.append(el("strong", j.title), el("span", j.place)); $("now").append(li); });
