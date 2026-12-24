@@ -52,15 +52,13 @@ nav .theme-toggle:hover{color:var(--a);border-color:var(--a);transform:rotate(18
 .hero .reveal>.btns{margin-top:auto;padding-top:24px}
 .status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:600}
 .status b{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
-.who{display:flex;align-items:center;gap:14px;margin-top:24px}
+.who{display:flex;align-items:center;gap:18px}
 .avatar{width:104px;height:104px;flex:none;padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2))}
 .avatar>*{width:100%;height:100%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:17px;object-fit:cover}
-.hello{color:var(--mute);font-size:15px}
-h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;line-height:1.12;letter-spacing:-.04em;margin:12px 0 6px;padding-bottom:.04em;
+.hello{color:var(--mute);font-size:15px;margin-top:8px}
+h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;line-height:1.12;letter-spacing:-.04em;margin:20px 0 8px;padding-bottom:.04em;
   background:linear-gradient(100deg,var(--ink) 20%,var(--a) 62%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.headline{font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:34ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.headline{font-size:clamp(19px,2vw,23px);line-height:1.55;max-width:38ch;text-wrap:pretty}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;
   transition:transform var(--t1) var(--ease),box-shadow var(--t2) var(--ease),border-color var(--t1)}
@@ -75,8 +73,10 @@ h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;line-height:1.12;letter-spac
 .deck-card{position:relative;display:grid;gap:4px;padding:18px 20px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh1)}
 .deck-card strong{font-size:18px;letter-spacing:-.015em;line-height:1.35}
 .deck-text{font-size:14px;line-height:1.5;color:var(--mute)}
-.now{list-style:none;padding:0;margin:0 0 10px;font-size:14px;font-weight:600;color:var(--a)}
-.now li{margin:0}
+.now{list-style:none;padding:0;margin-top:28px;display:grid;gap:14px}
+.now li{margin:0;padding-left:14px;border-left:3px solid var(--a);line-height:1.45}
+.now strong{display:block;font-size:14.5px}
+.now span{display:block;font-size:13.5px;color:var(--mute)}
 .deck .flow>span+span::after{content:"";position:absolute;right:calc(100% + 12px);top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--a2);opacity:0;animation:travel 2.4s ease-in-out calc(1s + var(--k)*.3s) infinite}
 .deck-card:hover{text-decoration:none}
 
@@ -219,10 +219,9 @@ footer{padding:48px 24px;text-align:center;color:var(--mute);font-size:13.5px}
   .stat span{font-size:12.5px}
   .hero .deck{order:1}
   .hero .wrap{gap:24px}
-  .hero .chips{display:none}
-  .who{margin-top:14px}
   .avatar{width:72px;height:72px}
-  .headline{font-size:16.5px}
+  .headline{font-size:17px}
+  .now{margin-top:16px;gap:8px}
   .btns{margin-top:18px;gap:8px}
   .hero .btn{min-height:44px;padding:0 18px}
   section{padding-top:68px}

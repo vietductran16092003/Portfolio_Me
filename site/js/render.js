@@ -36,9 +36,8 @@ const SKELETON = `
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="reveal">
-      <p class="status"><b aria-hidden="true"></b><span data-t="openToWork"></span></p>
-      <div class="who"><div class="avatar" id="avatar"></div><p class="hello" id="hello"></p></div>
-      <h1 id="name"></h1><ul class="now" id="now"></ul><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div>
+      <div class="who"><div class="avatar" id="avatar"></div><div><p class="status"><b aria-hidden="true"></b><span data-t="openToWork"></span></p><p class="hello" id="hello"></p></div></div>
+      <h1 id="name"></h1><p class="headline" id="headline"></p><ul class="now" id="now"></ul><div class="btns" id="btns"></div>
     </div>
     <aside class="deck" aria-labelledby="deckTitle"><p class="deck-title" id="deckTitle" data-t="deckTitle"></p><ol id="deck"></ol></aside>
     <div class="stats" id="stats"></div>
@@ -113,9 +112,8 @@ function renderPortfolio(data, root, onLang) {
   $("hello").textContent = t("hello") + " · " + (info.location || "");
   $("name").textContent = name;
   $("headline").textContent = info.headline || "";
-  (data.experience || []).slice(0, 2).forEach(j => $("now").append(el("li", j.title + " · " + j.place)));
+  (data.experience || []).slice(0, 2).forEach(j => { const li = el("li"); li.append(el("strong", j.title), el("span", j.place)); $("now").append(li); });
   const directions = data.directions || [];
-  directions.forEach(d => $("chips").append(el("span", d.title)));
   [link(t("viewProjects"), "#featured", "btn main"), link(t("github"), info.github, "btn"), link(t("contact"), "#contact", "btn")]
     .forEach(a => a && $("btns").append(a));
 
