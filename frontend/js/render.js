@@ -24,16 +24,18 @@ function localize(value, lang) {
 
 // ---- dựng DOM ----
 const SKELETON = `
+<a class="skip" href="#main" data-t="skipLink"></a>
 <nav><div class="wrap">
   <a href="#roles" data-t="navRoles"></a><a href="#featured" data-t="navFeatured"></a><a href="#more" data-t="navMore"></a>
   <a href="#experience" data-t="navExperience"></a><a href="#contact" data-t="navContact"></a>
   <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></span>
+  <button class="theme-toggle" type="button" aria-pressed="false"></button>
 </div></nav>
 <header class="hero"><div class="wrap">
   <div class="reveal"><p class="hello" id="hello"></p><h1 id="name"></h1><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div></div>
   <div class="avatar reveal" id="avatar"></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="stats reveal" id="stats"></div>
   <section id="roles"><h2 data-t="rolesTitle"></h2><p class="sub" data-t="rolesSub"></p><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></section>
   <section id="featured"><h2 data-t="featuredTitle"></h2><p class="sub" data-t="featuredSub"></p><div id="feats"></div></section>
@@ -71,6 +73,25 @@ function renderPortfolio(data, root, onLang) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === getLang()));
     b.onclick = () => onLang && onLang(b.dataset.lang);
   });
+  const themeButton = root.querySelector(".theme-toggle");
+  function syncThemeButton() {
+    const dark = document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const label = dark
+      ? (document.documentElement.lang === "en" ? "Switch to light mode" : "Chuyển sang chế độ sáng")
+      : (document.documentElement.lang === "en" ? "Switch to dark mode" : "Chuyển sang chế độ tối");
+    themeButton.textContent = dark ? "☀" : "☾";
+    themeButton.setAttribute("aria-label", label);
+    themeButton.title = label;
+    themeButton.setAttribute("aria-pressed", String(dark));
+  }
+  syncThemeButton();
+  themeButton.onclick = () => {
+    const currentDark = themeButton.getAttribute("aria-pressed") === "true";
+    window.setPortfolioTheme(currentDark ? "light" : "dark");
+    syncThemeButton();
+  };
 
   const name = info.name || "";
   document.title = name + " – " + t("pageTitleSuffix");
@@ -91,7 +112,9 @@ function renderPortfolio(data, root, onLang) {
     const d = directions[i]; if (!d) return;
     const g = el("div", "", "proofs");
     (d.proof || []).forEach((x, k) => { const c = el("div", "", "proof"); c.append(el("b", "0" + (k + 1)), el("span", x)); g.append(c); });
-    $("panel").replaceChildren(el("p", d.text), g, tagsEl(d.tags));
+    const panel = $("panel");
+    panel.replaceChildren(el("p", d.text), g, tagsEl(d.tags));
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); // phát lại hiệu ứng mờ dần khi đổi tab
     [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
   }
   directions.forEach((d, i) => { const b = el("button", d.title); b.setAttribute("role", "tab"); b.onclick = () => pick(i); $("tabs").append(b); });
@@ -121,4 +144,55 @@ function renderPortfolio(data, root, onLang) {
   [info.email ? link(t("sendEmail"), "mailto:" + info.email, "btn main") : null, link(t("github"), info.github, "btn")]
     .forEach(a => a && $("cta").append(a));
   $("foot").textContent = name + (info.email ? " · " + info.email : "");
+  setupMotion(root);
+}
+
+// ---- chuyển động: hiện dần khi cuộn tới + đánh dấu phần đang xem trên menu ----
+let motionObservers = [];
+function setupMotion(root) {
+  motionObservers.forEach(o => o.disconnect());
+  motionObservers = [];
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Menu: phần nào đang ở giữa màn hình thì gạch chân mục tương ứng.
+  const links = [...root.querySelectorAll('nav a[href^="#"]')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  root.querySelectorAll("main section[id], main .cta[id]").forEach(s => spy.observe(s));
+  motionObservers.push(spy);
+
+  // Hiện dần: chỉ áp cho phần đang nằm dưới màn hình (phần đã thấy thì giữ nguyên, tránh nhấp nháy khi đổi ngôn ngữ).
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  const groups = new Map();
+  root.querySelectorAll("section>h2, section>.sub, .tabs, .panel, .feature, .mini, .job, .cta, #edu").forEach(item => {
+    if (item.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const i = groups.get(item.parentNode) || 0;
+    groups.set(item.parentNode, i + 1);
+    item.style.setProperty("--d", Math.min(i, 4) * 60 + "ms"); // so le giữa các thẻ cùng nhóm
+    item.classList.add("rv");
+    reveal.observe(item);
+  });
+  motionObservers.push(reveal);
+
+  // Bắt kịp: nhảy xa (bấm menu, cuộn thẳng xuống cuối, tải lại giữa trang) làm các thẻ bị bỏ qua không bao giờ "đi vào" màn hình,
+  // nên khi cuộn, mọi thẻ đã ở trên hoặc trong màn hình đều được hiện, để cuộn ngược lên không thấy khoảng trống.
+  let queued = false;
+  const catchUp = () => {
+    queued = false;
+    root.querySelectorAll(".rv:not(.in)").forEach(x => {
+      if (x.getBoundingClientRect().top < innerHeight * 0.92) { x.classList.add("in"); reveal.unobserve(x); }
+    });
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(catchUp); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  motionObservers.push({ disconnect: () => removeEventListener("scroll", onScroll) });
 }

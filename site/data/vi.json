@@ -1,0 +1,375 @@
+{
+ "info": {
+  "name": "Trần Việt Đức",
+  "email": "vietductran16092003@gmail.com",
+  "github": "https://github.com/vietductran16092003",
+  "location": "Hà Nội",
+  "headline": "Xây dựng, kiểm thử và hỗ trợ để hệ thống chạy được cho người dùng.",
+  "stats": [
+   {
+    "value": "8",
+    "label": "tháng thực tập tại FPT"
+   },
+   {
+    "value": "10",
+    "label": "dự án đã tham gia"
+   },
+   {
+    "value": "7",
+    "label": "bước trong pipeline CI/CD bảo mật"
+   },
+   {
+    "value": "160",
+    "label": "câu hỏi kiểm thử chatbot nhân sự"
+   }
+  ],
+  "hasPhoto": false
+ },
+ "directions": [
+  {
+   "title": "IT Helpdesk",
+   "text": "Tiếp nhận, ghi nhận và phân loại sự cố theo Severity/Priority, theo dõi trên Jira đến khi đóng.",
+   "tags": [
+    "Jira",
+    "Ticket",
+    "Escalation"
+   ],
+   "proof": [
+    "Ghi nhận, phân loại lỗi theo Severity/Priority trên Jira và theo dõi đến khi đóng",
+    "Quản lý tài khoản, phân quyền người dùng qua Azure AD SSO",
+    "Trực hỗ trợ tại cuộc thi, chuyển lỗi vượt phạm vi đúng bộ phận"
+   ]
+  },
+  {
+   "title": "IT Support",
+   "text": "Cài Windows và Office, chuẩn bị máy cho nhân viên mới, hỗ trợ máy tính, máy in, Wi-Fi, VPN.",
+   "tags": [
+    "Windows",
+    "Office",
+    "Azure AD"
+   ],
+   "proof": [
+    "Cài Windows, Office và chuẩn bị máy cho nhân viên mới",
+    "Hỗ trợ sửa máy tính, máy in; xử lý Wi-Fi, VPN cùng người hướng dẫn",
+    "Cài đặt, kiểm tra 6 laptop và màn hình trước mỗi buổi thi"
+   ]
+  },
+  {
+   "title": "DevOps / DevSecOps",
+   "text": "Đóng gói bằng Docker, viết pipeline CI/CD có quét bảo mật, triển khai lên Kubernetes và Azure.",
+   "tags": [
+    "Docker",
+    "Kubernetes",
+    "GitHub Actions",
+    "Trivy"
+   ],
+   "proof": [
+    "Đóng gói Docker, triển khai lên Kubernetes và Azure Container Apps",
+    "Viết pipeline GitHub Actions: quét secret, SAST, chính sách, CVE",
+    "Tự làm Docker image chứa sẵn công cụ quét bảo mật"
+   ]
+  },
+  {
+   "title": "Tester",
+   "text": "Viết Test Plan, chạy test case, ghi nhận lỗi và kiểm thử lại sau khi sửa.",
+   "tags": [
+    "Test Plan",
+    "Test case",
+    "Bug report"
+   ],
+   "proof": [
+    "Kiểm thử chatbot 160 câu hỏi, phát hiện 9 lỗi và kiểm thử lại",
+    "Viết Test Plan; nhóm đồ án chạy 416 test case qua 2 vòng",
+    "Viết 50 test case từ yêu cầu và thiết kế Figma"
+   ]
+  },
+  {
+   "title": "Business Analyst",
+   "text": "Làm việc với các bộ phận để lấy yêu cầu, viết tài liệu phân tích thiết kế, user story và use case.",
+   "tags": [
+    "Requirement",
+    "User story",
+    "Use case"
+   ],
+   "proof": [
+    "Lấy yêu cầu trực tiếp với các công ty thành viên",
+    "Viết tài liệu phân tích thiết kế được mentor duyệt, nhóm triển khai theo",
+    "Viết Product Backlog cho 23 chức năng"
+   ]
+  }
+ ],
+ "intern_projects": [
+  {
+   "title": "Avatar Platform",
+   "time": "08/2026 – 09/2026",
+   "area": "Web",
+   "role": "Phân tích và phát triển · nhóm 3 người",
+   "text": "Ứng dụng web để nhân viên tạo ảnh đại diện cho sự kiện nội bộ của tập đoàn.",
+   "highlights": [
+    "Lấy yêu cầu, viết tài liệu phân tích và thiết kế hệ thống",
+    "Phát triển giao diện và API, đăng nhập SSO, phân quyền",
+    "Đóng gói Docker, triển khai lên Kubernetes và Azure Container Apps",
+    "Viết pipeline CI/CD bảo mật trên GitHub Actions"
+   ],
+   "cover": [
+    "Yêu cầu",
+    "Phát triển",
+    "Triển khai"
+   ],
+   "tags": [
+    "Next.js",
+    "PostgreSQL",
+    "Docker",
+    "Kubernetes",
+    "Azure"
+   ],
+   "link": "",
+   "featured": true
+  },
+  {
+   "title": "Chatbot tra cứu chính sách nhân sự",
+   "time": "07/2026 – 09/2026",
+   "area": "Tester",
+   "role": "Kiểm thử thủ công",
+   "text": "Kiểm thử chất lượng câu trả lời của chatbot nội bộ.",
+   "highlights": [
+    "Cùng mentor và HR soạn bộ 160 câu hỏi kèm câu trả lời kỳ vọng",
+    "Phát hiện 9 lỗi thuộc 5 dạng, bàn giao cho đội phát triển",
+    "Kiểm thử lại toàn bộ sau khi sửa"
+   ],
+   "cover": [
+    "160 câu hỏi",
+    "9 lỗi",
+    "Kiểm thử lại"
+   ],
+   "tags": [
+    "Manual Test",
+    "Bug report"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "Luồng AI phân loại lỗ hổng",
+   "time": "2026",
+   "area": "DevOps",
+   "role": "Thiết kế bản mẫu",
+   "text": "Bản mẫu nhiều agent xử lý lỗ hổng lấy từ DefectDojo.",
+   "highlights": [
+    "Lấy dữ liệu qua REST API",
+    "Luồng: phân loại, khắc phục, đối chiếu tuân thủ, báo cáo"
+   ],
+   "cover": [
+    "Triage",
+    "Remediation",
+    "Report"
+   ],
+   "tags": [
+    "Claude",
+    "DefectDojo",
+    "REST API"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "Hỗ trợ CNTT và sự kiện FPT",
+   "time": "2026",
+   "area": "IT Support",
+   "role": "Hỗ trợ kỹ thuật",
+   "text": "Đại hội cổ đông, cuộc thi Under 35 và Chung kết FPT UAV Hackathon.",
+   "highlights": [
+    "Đại hội cổ đông: kiểm tra hình ảnh màn LED, tivi; sửa máy check-in",
+    "Under 35: cài đặt, kiểm tra 6 laptop; trực hỗ trợ và bàn giao thiết bị",
+    "UAV Hackathon: chuẩn bị đường dây mạng cho các đội",
+    "Ngoài sự kiện: rà soát máy, đối chiếu danh sách máy ảo với CMDB"
+   ],
+   "cover": [
+    "Chuẩn bị",
+    "Trực hỗ trợ",
+    "Bàn giao"
+   ],
+   "tags": [
+    "Hardware",
+    "Network",
+    "Asset"
+   ],
+   "link": "",
+   "featured": false
+  }
+ ],
+ "projects": [
+  {
+   "title": "ECO ARCH – website công ty kiến trúc",
+   "time": "2026",
+   "area": "Web",
+   "role": "Làm website cho khách hàng",
+   "text": "Làm website cho khách hàng là đơn vị thiết kế và cải tạo nhà tại Hà Nội.",
+   "highlights": [
+    "Trang dịch vụ và bảng giá theo m²",
+    "Mẫu trước/sau, hỏi đáp, đặt lịch",
+    "Hai ngôn ngữ: Việt và Anh"
+   ],
+   "cover": [
+    "Dịch vụ",
+    "Bảng giá",
+    "Đặt lịch"
+   ],
+   "tags": [
+    "Freelance",
+    "Astro",
+    "Vercel"
+   ],
+   "link": "https://ecoarch-five.vercel.app/vi/",
+   "linkText": "Xem website →",
+   "featured": true
+  },
+  {
+   "title": "Security Pipeline Image",
+   "area": "DevOps",
+   "role": "Dự án cá nhân",
+   "text": "Docker image chứa sẵn các công cụ quét bảo mật cho CI/CD, đã chạy thực tế trên Avatar Platform.",
+   "highlights": [
+    "Quét secret, mã nguồn, chính sách và thư viện",
+    "Chạy trên self-hosted runner (VMware)",
+    "Đẩy kết quả về DefectDojo để theo dõi"
+   ],
+   "cover": [
+    "Secret",
+    "SAST",
+    "SCA"
+   ],
+   "tags": [
+    "Docker",
+    "GitHub Actions",
+    "Gitleaks",
+    "Semgrep",
+    "Trivy",
+    "OPA"
+   ],
+   "link": "https://github.com/vietductran16092003/security-pipeline-image",
+   "featured": true
+  },
+  {
+   "title": "Security Scan Action",
+   "area": "DevOps",
+   "role": "Dự án cá nhân",
+   "text": "Dự án tự làm về quét bảo mật trong quy trình CI/CD.",
+   "highlights": [
+    "Quét bảo mật trong CI/CD"
+   ],
+   "cover": [
+    "Push",
+    "Action",
+    "Report"
+   ],
+   "tags": [
+    "Security",
+    "CI/CD"
+   ],
+   "link": "https://github.com/vietductran16092003/security-scan-action",
+   "featured": false
+  },
+  {
+   "title": "Quản lý hợp đồng dịch vụ CNTT",
+   "time": "03/2025 – 05/2025",
+   "area": "Tester",
+   "role": "Đồ án tốt nghiệp · trưởng nhóm, 5 người",
+   "text": "Hệ thống quản lý hợp đồng tích hợp chữ ký số.",
+   "highlights": [
+    "Product Backlog 23 chức năng và Test Plan",
+    "Nhóm thực hiện 416 test case qua 2 vòng",
+    "Điểm 8,8/10"
+   ],
+   "cover": [
+    "23 chức năng",
+    "416 test case",
+    "8,8/10"
+   ],
+   "tags": [
+    "Laravel",
+    "Scrum",
+    "Jira",
+    "Test Plan"
+   ],
+   "link": "https://github.com/Khoa-CNTT/XDHTQLHD0976",
+   "featured": false
+  },
+  {
+   "title": "Kiểm thử ứng dụng web (môn CS462)",
+   "area": "Tester",
+   "role": "Trưởng nhóm · 5 người",
+   "text": "Phụ trách chức năng đăng ký, xác thực email và đăng nhập.",
+   "highlights": [
+    "Viết 50 test case từ yêu cầu và thiết kế Figma",
+    "Tìm ra lỗi ở form đăng ký",
+    "Cả nhóm: hơn 260 test case, ghi nhận 79 lỗi"
+   ],
+   "cover": [
+    "50 test case",
+    "Katalon",
+    "Bug report"
+   ],
+   "tags": [
+    "Katalon",
+    "Excel",
+    "Figma"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "Lunch – đặt cơm văn phòng",
+   "area": "Web",
+   "role": "Dự án cá nhân",
+   "text": "Ứng dụng web đặt bữa trưa cho văn phòng.",
+   "highlights": [
+    "Đặt bữa trưa cho văn phòng",
+    "Flask và JavaScript thuần"
+   ],
+   "cover": [
+    "Chọn món",
+    "Đặt cơm",
+    "Nhận"
+   ],
+   "tags": [
+    "Flask",
+    "JavaScript"
+   ],
+   "link": "https://github.com/vietductran16092003/Lunch",
+   "featured": false
+  }
+ ],
+ "experience": [
+  {
+   "time": "12/2026 – Nay",
+   "title": "Nhân viên hỗ trợ IT (bán thời gian)",
+   "place": "Văn phòng công chứng",
+   "points": [
+    "Hỗ trợ sửa máy tính và máy in cho nhân viên văn phòng."
+   ]
+  },
+  {
+   "time": "03/2026 – 10/2026",
+   "title": "Thực tập sinh DevSecOps (có tham gia hỗ trợ IT)",
+   "place": "Phòng CNTT (FIM), Tập đoàn FPT",
+   "points": [
+    "Phát triển, kiểm thử và triển khai các dự án nội bộ (xem mục Dự án thực tập).",
+    "Cài đặt Windows, Office; chuẩn bị máy cho nhân viên mới.",
+    "Hỗ trợ xử lý sự cố máy tính, máy in, Wi-Fi và VPN.",
+    "Hỗ trợ kỹ thuật tại các sự kiện và cuộc thi nội bộ."
+   ]
+  }
+ ],
+ "education": [
+  {
+   "text": "Đại học Duy Tân – Kỹ thuật phần mềm (2021 – 2025)"
+  },
+  {
+   "text": "Chứng chỉ Anthropic Academy: AI Fluency, Claude 101, Introduction to Agent Skills"
+  },
+  {
+   "text": "Tiếng Anh: đọc hiểu tài liệu kỹ thuật ở mức căn bản"
+  }
+ ]
+}

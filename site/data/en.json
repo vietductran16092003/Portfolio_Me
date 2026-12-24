@@ -1,0 +1,375 @@
+{
+ "info": {
+  "name": "Trần Việt Đức",
+  "email": "vietductran16092003@gmail.com",
+  "github": "https://github.com/vietductran16092003",
+  "location": "Hanoi",
+  "headline": "I build, test and support systems so they work for the people who use them.",
+  "stats": [
+   {
+    "value": "8",
+    "label": "months interning at FPT"
+   },
+   {
+    "value": "10",
+    "label": "projects joined"
+   },
+   {
+    "value": "7",
+    "label": "steps in the security CI/CD pipeline"
+   },
+   {
+    "value": "160",
+    "label": "questions used to test the HR chatbot"
+   }
+  ],
+  "hasPhoto": false
+ },
+ "directions": [
+  {
+   "title": "IT Helpdesk",
+   "text": "Receive, log and classify incidents by Severity/Priority, and track them in Jira until closed.",
+   "tags": [
+    "Jira",
+    "Ticket",
+    "Escalation"
+   ],
+   "proof": [
+    "Logged and classified issues by Severity/Priority in Jira and tracked them until closed",
+    "Managed accounts and user permissions through Azure AD SSO",
+    "Provided on-site support at a contest and routed out-of-scope issues to the right team"
+   ]
+  },
+  {
+   "title": "IT Support",
+   "text": "Install Windows and Office, prepare machines for new employees, and support computers, printers, Wi-Fi and VPN.",
+   "tags": [
+    "Windows",
+    "Office",
+    "Azure AD"
+   ],
+   "proof": [
+    "Installed Windows and Office and prepared machines for new employees",
+    "Helped repair computers and printers, and handled Wi-Fi and VPN issues together with my mentor",
+    "Set up and checked 6 laptops and monitors before each contest session"
+   ]
+  },
+  {
+   "title": "DevOps / DevSecOps",
+   "text": "Package with Docker, write CI/CD pipelines with security scanning, and deploy to Kubernetes and Azure.",
+   "tags": [
+    "Docker",
+    "Kubernetes",
+    "GitHub Actions",
+    "Trivy"
+   ],
+   "proof": [
+    "Containerized with Docker and deployed to Kubernetes and Azure Container Apps",
+    "Wrote GitHub Actions pipelines: secret scanning, SAST, policy checks, CVE scanning",
+    "Built my own Docker image with security scanning tools preinstalled"
+   ]
+  },
+  {
+   "title": "Tester",
+   "text": "Write test plans, run test cases, report bugs and retest after fixes.",
+   "tags": [
+    "Test Plan",
+    "Test case",
+    "Bug report"
+   ],
+   "proof": [
+    "Tested a chatbot with 160 questions, found 9 bugs and retested",
+    "Wrote the test plan; my capstone team ran 416 test cases over 2 rounds",
+    "Wrote 50 test cases from requirements and Figma designs"
+   ]
+  },
+  {
+   "title": "Business Analyst",
+   "text": "Work with departments to gather requirements and write analysis and design documents, user stories and use cases.",
+   "tags": [
+    "Requirement",
+    "User story",
+    "Use case"
+   ],
+   "proof": [
+    "Gathered requirements directly with member companies",
+    "Wrote analysis and design documents approved by my mentor, which the team followed",
+    "Wrote the Product Backlog for 23 features"
+   ]
+  }
+ ],
+ "intern_projects": [
+  {
+   "title": "Avatar Platform",
+   "time": "08/2026 – 09/2026",
+   "area": "Web",
+   "role": "Analysis and development · team of 3",
+   "text": "A web app that lets employees create avatars for the group's internal events.",
+   "highlights": [
+    "Gathered requirements and wrote the analysis and system design documents",
+    "Built the interface and API, with SSO login and permissions",
+    "Containerized with Docker and deployed to Kubernetes and Azure Container Apps",
+    "Wrote the secure CI/CD pipeline on GitHub Actions"
+   ],
+   "cover": [
+    "Requirements",
+    "Development",
+    "Deployment"
+   ],
+   "tags": [
+    "Next.js",
+    "PostgreSQL",
+    "Docker",
+    "Kubernetes",
+    "Azure"
+   ],
+   "link": "",
+   "featured": true
+  },
+  {
+   "title": "HR policy lookup chatbot",
+   "time": "07/2026 – 09/2026",
+   "area": "Tester",
+   "role": "Manual testing",
+   "text": "Tested the answer quality of an internal chatbot.",
+   "highlights": [
+    "Wrote a set of 160 questions with expected answers together with my mentor and HR",
+    "Found 9 bugs of 5 types and handed them to the development team",
+    "Retested everything after the fixes"
+   ],
+   "cover": [
+    "160 questions",
+    "9 bugs",
+    "Retest"
+   ],
+   "tags": [
+    "Manual Test",
+    "Bug report"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "AI workflow for vulnerability triage",
+   "time": "2026",
+   "area": "DevOps",
+   "role": "Prototype design",
+   "text": "A multi-agent prototype that processes vulnerabilities pulled from DefectDojo.",
+   "highlights": [
+    "Fetches data through the REST API",
+    "Flow: triage, remediation, compliance check, report"
+   ],
+   "cover": [
+    "Triage",
+    "Remediation",
+    "Report"
+   ],
+   "tags": [
+    "Claude",
+    "DefectDojo",
+    "REST API"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "IT support and FPT events",
+   "time": "2026",
+   "area": "IT Support",
+   "role": "Technical support",
+   "text": "The shareholders' meeting, the Under 35 contest and the FPT UAV Hackathon final.",
+   "highlights": [
+    "Shareholders' meeting: checked the image on LED screens and TVs; fixed check-in machines",
+    "Under 35: set up and checked 6 laptops; provided on-site support and handed over the equipment",
+    "UAV Hackathon: prepared network cabling for the teams",
+    "Outside events: audited machines and reconciled the virtual machine list with the CMDB"
+   ],
+   "cover": [
+    "Preparation",
+    "On-site support",
+    "Handover"
+   ],
+   "tags": [
+    "Hardware",
+    "Network",
+    "Asset"
+   ],
+   "link": "",
+   "featured": false
+  }
+ ],
+ "projects": [
+  {
+   "title": "ECO ARCH – architecture company website",
+   "time": "2026",
+   "area": "Web",
+   "role": "Built the website for a client",
+   "text": "A website for a client, a home design and renovation company in Hanoi.",
+   "highlights": [
+    "Service pages and per-m² price list",
+    "Before/after examples, FAQ and appointment booking",
+    "Two languages: Vietnamese and English"
+   ],
+   "cover": [
+    "Services",
+    "Pricing",
+    "Booking"
+   ],
+   "tags": [
+    "Freelance",
+    "Astro",
+    "Vercel"
+   ],
+   "link": "https://ecoarch-five.vercel.app/vi/",
+   "linkText": "View website →",
+   "featured": true
+  },
+  {
+   "title": "Security Pipeline Image",
+   "area": "DevOps",
+   "role": "Personal project",
+   "text": "A Docker image with security scanning tools preinstalled for CI/CD, already used in practice on Avatar Platform.",
+   "highlights": [
+    "Scans for secrets, source code, policies and dependencies",
+    "Runs on a self-hosted runner (VMware)",
+    "Sends results to DefectDojo for tracking"
+   ],
+   "cover": [
+    "Secret",
+    "SAST",
+    "SCA"
+   ],
+   "tags": [
+    "Docker",
+    "GitHub Actions",
+    "Gitleaks",
+    "Semgrep",
+    "Trivy",
+    "OPA"
+   ],
+   "link": "https://github.com/vietductran16092003/security-pipeline-image",
+   "featured": true
+  },
+  {
+   "title": "Security Scan Action",
+   "area": "DevOps",
+   "role": "Personal project",
+   "text": "A self-made project about security scanning in the CI/CD process.",
+   "highlights": [
+    "Security scanning in CI/CD"
+   ],
+   "cover": [
+    "Push",
+    "Action",
+    "Report"
+   ],
+   "tags": [
+    "Security",
+    "CI/CD"
+   ],
+   "link": "https://github.com/vietductran16092003/security-scan-action",
+   "featured": false
+  },
+  {
+   "title": "IT service contract management",
+   "time": "03/2025 – 05/2025",
+   "area": "Tester",
+   "role": "Capstone project · team leader, team of 5",
+   "text": "A contract management system with digital signature integration.",
+   "highlights": [
+    "Product Backlog of 23 features and the Test Plan",
+    "The team ran 416 test cases over 2 rounds",
+    "Score 8.8/10"
+   ],
+   "cover": [
+    "23 features",
+    "416 test cases",
+    "8.8/10"
+   ],
+   "tags": [
+    "Laravel",
+    "Scrum",
+    "Jira",
+    "Test Plan"
+   ],
+   "link": "https://github.com/Khoa-CNTT/XDHTQLHD0976",
+   "featured": false
+  },
+  {
+   "title": "Web application testing (CS462 course)",
+   "area": "Tester",
+   "role": "Team leader · team of 5",
+   "text": "Responsible for the sign-up, email verification and login features.",
+   "highlights": [
+    "Wrote 50 test cases from requirements and Figma designs",
+    "Found bugs in the sign-up form",
+    "Whole team: over 260 test cases and 79 bugs reported"
+   ],
+   "cover": [
+    "50 test cases",
+    "Katalon",
+    "Bug report"
+   ],
+   "tags": [
+    "Katalon",
+    "Excel",
+    "Figma"
+   ],
+   "link": "",
+   "featured": false
+  },
+  {
+   "title": "Lunch – office meal ordering",
+   "area": "Web",
+   "role": "Personal project",
+   "text": "A web app for ordering office lunch.",
+   "highlights": [
+    "Order lunch for the office",
+    "Flask and plain JavaScript"
+   ],
+   "cover": [
+    "Choose dishes",
+    "Order",
+    "Pick up"
+   ],
+   "tags": [
+    "Flask",
+    "JavaScript"
+   ],
+   "link": "https://github.com/vietductran16092003/Lunch",
+   "featured": false
+  }
+ ],
+ "experience": [
+  {
+   "time": "12/2026 – Present",
+   "title": "IT support staff (part-time)",
+   "place": "Notary office",
+   "points": [
+    "Helped office staff repair computers and printers."
+   ]
+  },
+  {
+   "time": "03/2026 – 10/2026",
+   "title": "DevSecOps intern (also helping with IT support)",
+   "place": "IT Department (FIM), FPT Corporation",
+   "points": [
+    "Developed, tested and deployed internal projects (see the internship projects section).",
+    "Installed Windows and Office and prepared machines for new employees.",
+    "Helped resolve computer, printer, Wi-Fi and VPN issues.",
+    "Provided technical support at internal events and contests."
+   ]
+  }
+ ],
+ "education": [
+  {
+   "text": "Duy Tan University – Software Engineering (2021 – 2025)"
+  },
+  {
+   "text": "Anthropic Academy certificates: AI Fluency, Claude 101, Introduction to Agent Skills"
+  },
+  {
+   "text": "English: basic reading comprehension of technical documents"
+  }
+ ]
+}
