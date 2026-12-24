@@ -1,6 +1,10 @@
 {
   "vi": {
     "skipLink": "Bỏ qua tới nội dung",
+    "openToWork": "Sẵn sàng nhận cơ hội mới",
+    "deckTitle": "Đã làm gì? Xem nhanh",
+    "filterAll": "Tất cả",
+    "filterLabel": "Lọc theo lĩnh vực",
     "navRoles": "Vị trí phù hợp",
     "navFeatured": "Dự án nổi bật",
     "navMore": "Dự án khác",
@@ -28,6 +32,10 @@
   },
   "en": {
     "skipLink": "Skip to content",
+    "openToWork": "Open to new opportunities",
+    "deckTitle": "My work at a glance",
+    "filterAll": "All",
+    "filterLabel": "Filter by area",
     "navRoles": "Roles",
     "navFeatured": "Featured projects",
     "navMore": "More projects",

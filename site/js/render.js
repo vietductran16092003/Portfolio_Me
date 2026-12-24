@@ -25,25 +25,38 @@ function localize(value, lang) {
 // ---- dựng DOM ----
 const SKELETON = `
 <a class="skip" href="#main" data-t="skipLink"></a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <nav><div class="wrap">
-  <a href="#roles" data-t="navRoles"></a><a href="#featured" data-t="navFeatured"></a><a href="#more" data-t="navMore"></a>
-  <a href="#experience" data-t="navExperience"></a><a href="#contact" data-t="navContact"></a>
+  <div class="links"><a href="#featured" data-t="navFeatured"></a><a href="#more" data-t="navMore"></a><a href="#roles" data-t="navRoles"></a>
+  <a href="#experience" data-t="navExperience"></a><a href="#contact" data-t="navContact"></a></div>
   <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button></span>
   <button class="theme-toggle" type="button" aria-pressed="false"></button>
 </div></nav>
-<header class="hero"><div class="wrap">
-  <div class="reveal"><p class="hello" id="hello"></p><h1 id="name"></h1><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div></div>
-  <div class="avatar reveal" id="avatar"></div>
-</div></header>
+<header class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="status"><b aria-hidden="true"></b><span data-t="openToWork"></span></p>
+      <div class="who"><div class="avatar" id="avatar"></div><p class="hello" id="hello"></p></div>
+      <h1 id="name"></h1><ul class="now" id="now"></ul><p class="headline" id="headline"></p><div class="chips" id="chips"></div><div class="btns" id="btns"></div>
+    </div>
+    <aside class="deck" aria-labelledby="deckTitle"><p class="deck-title" id="deckTitle" data-t="deckTitle"></p><ol id="deck"></ol></aside>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
 <main class="wrap" id="main" tabindex="-1">
-  <div class="stats reveal" id="stats"></div>
-  <section id="roles"><h2 data-t="rolesTitle"></h2><p class="sub" data-t="rolesSub"></p><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></section>
   <section id="featured"><h2 data-t="featuredTitle"></h2><p class="sub" data-t="featuredSub"></p><div id="feats"></div></section>
-  <section id="more"><h2 data-t="moreTitle"></h2><p class="sub" data-t="moreSub"></p><div class="grid" id="minis"></div></section>
+  <section id="more"><h2 data-t="moreTitle"></h2><p class="sub" data-t="moreSub"></p><div class="filters" role="group" id="filters"></div><div class="grid" id="minis"></div></section>
+  <section id="roles"><h2 data-t="rolesTitle"></h2><p class="sub" data-t="rolesSub"></p><div class="tabs" role="tablist" id="tabs"></div><div class="panel" role="tabpanel" id="panel"></div></section>
   <section id="experience"><h2 data-t="experienceTitle"></h2><p class="sub"></p><div id="jobs"></div><ul id="edu"></ul></section>
   <div class="cta" id="contact"><h2 data-t="ctaTitle"></h2><p data-t="ctaText"></p><div class="btns" id="cta"></div></div>
 </main>
 <footer class="wrap" id="foot"></footer>`;
+
+// Biểu tượng cố định (không chứa dữ liệu người dùng).
+const SVG = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const ICON_SUN = SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>');
+const ICON_MOON = SVG('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>');
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -61,10 +74,12 @@ function link(text, href, cls) {
   if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
   return a;
 }
-function tagsEl(list) { const d = el("div", "", "tags"); (list || []).forEach(x => d.append(el("span", x, "tag"))); return d; }
+function tagsEl(list, tag = "div") { const d = el(tag, "", "tags"); (list || []).forEach(x => d.append(el("span", x, "tag"))); return d; }
 function listEl(list) { const u = el("ul"); (list || []).forEach(x => u.append(el("li", x))); return u; }
 
+const ui = { tab: 0, area: 0 }; // lựa chọn của người xem, giữ lại khi đổi ngôn ngữ
 function renderPortfolio(data, root, onLang) {
+  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.lang : null;
   const info = data.info || {};
   root.innerHTML = SKELETON; // chuỗi cố định, không chứa dữ liệu người dùng
   const $ = id => root.querySelector("#" + id);
@@ -81,7 +96,7 @@ function renderPortfolio(data, root, onLang) {
     const label = dark
       ? (document.documentElement.lang === "en" ? "Switch to light mode" : "Chuyển sang chế độ sáng")
       : (document.documentElement.lang === "en" ? "Switch to dark mode" : "Chuyển sang chế độ tối");
-    themeButton.textContent = dark ? "☀" : "☾";
+    themeButton.innerHTML = dark ? ICON_SUN : ICON_MOON;
     themeButton.setAttribute("aria-label", label);
     themeButton.title = label;
     themeButton.setAttribute("aria-pressed", String(dark));
@@ -98,6 +113,7 @@ function renderPortfolio(data, root, onLang) {
   $("hello").textContent = t("hello") + " · " + (info.location || "");
   $("name").textContent = name;
   $("headline").textContent = info.headline || "";
+  (data.experience || []).slice(0, 2).forEach(j => $("now").append(el("li", j.title + " · " + j.place)));
   const directions = data.directions || [];
   directions.forEach(d => $("chips").append(el("span", d.title)));
   [link(t("viewProjects"), "#featured", "btn main"), link(t("github"), info.github, "btn"), link(t("contact"), "#contact", "btn")]
@@ -115,18 +131,32 @@ function renderPortfolio(data, root, onLang) {
     const panel = $("panel");
     panel.replaceChildren(el("p", d.text), g, tagsEl(d.tags));
     panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); // phát lại hiệu ứng mờ dần khi đổi tab
-    [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    ui.tab = i;
+    [...$("tabs").children].forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", "tab" + i);
   }
-  directions.forEach((d, i) => { const b = el("button", d.title); b.setAttribute("role", "tab"); b.onclick = () => pick(i); $("tabs").append(b); });
-  pick(0);
+  directions.forEach((d, i) => { const b = el("button", d.title); b.id = "tab" + i; b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "panel"); b.onclick = () => pick(i); $("tabs").append(b); });
+  $("tabs").onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (ui.tab + step + directions.length) % directions.length;
+    pick(next); $("tabs").children[next].focus();
+  };
+  pick(directions[ui.tab] ? ui.tab : 0);
 
   const all = [...(data.intern_projects || []).map(p => ({ ...p, where: t("internWhere") })), ...(data.projects || [])];
   const meta = p => el("div", [p.where, p.role, p.time].filter(Boolean).join(" · "), "meta");
   const go = p => link(p.linkText || t("viewSource"), p.link, "go");
-  all.filter(p => p.featured).forEach(p => {
+  all.filter(p => p.featured).forEach((p, n) => {
+    // Màn hình đầu: tóm tắt việc đã làm, bấm để nhảy xuống đúng dự án.
+    const li = el("li"), card = link("", "#p" + n, "deck-card");
+    card.append(el("strong", p.title), el("span", p.text || "", "deck-text"), tagsEl((p.tags || []).slice(0, 4), "span"), flowEl(p));
+    li.append(card); $("deck").append(li);
+
     const c = el("article", "", "feature"), cv = el("div", "", "cover"), b = el("div", "", "body");
-    cv.dataset.area = p.area || "";
-    (p.cover && p.cover.length ? p.cover : [p.title]).forEach((x, k) => { if (k) cv.append(el("i", "↓")); cv.append(el("span", x)); });
+    c.id = "p" + n;
+    cv.append(flowEl(p));
     b.append(meta(p), el("h3", p.title), el("p", p.text), listEl(p.highlights), tagsEl(p.tags));
     const a = go(p); if (a) b.append(a);
     c.append(cv, b); $("feats").append(c);
@@ -134,10 +164,12 @@ function renderPortfolio(data, root, onLang) {
   all.filter(p => !p.featured).forEach(p => {
     const c = el("article", "", "mini"), d = el("details");
     d.append(el("summary", t("details")), listEl(p.highlights), tagsEl(p.tags));
+    c.dataset.area = p.area || "";
     c.append(meta(p), el("h3", p.title), el("p", p.text), d);
     const a = go(p); if (a) c.append(a);
     $("minis").append(c);
   });
+  setupFilters($("filters"), $("minis"));
 
   (data.experience || []).forEach(j => { const d = el("div", "", "job"); d.append(el("h3", j.title), el("div", j.time + " · " + j.place, "meta"), listEl(j.points)); $("jobs").append(d); });
   (data.education || []).forEach(x => $("edu").append(el("li", x.text)));
@@ -145,6 +177,90 @@ function renderPortfolio(data, root, onLang) {
     .forEach(a => a && $("cta").append(a));
   $("foot").textContent = name + (info.email ? " · " + info.email : "");
   setupMotion(root);
+  setupEffects(root);
+  if (focused) root.querySelector('.lang button[data-lang="' + getLang() + '"]').focus({ preventScroll: true });
+}
+
+// Các bước của một dự án, vẽ thành chuỗi nút nối nhau.
+function flowEl(p) {
+  const f = el("span", "", "flow");
+  (p.cover && p.cover.length ? p.cover : [p.title]).forEach((x, k) => { const s = el("span", x); s.style.setProperty("--k", k); f.append(s); });
+  return f;
+}
+
+// Lọc "Dự án khác" theo lĩnh vực.
+function setupFilters(bar, grid) {
+  const cards = [...grid.children];
+  const areas = [...new Set(cards.map(c => c.dataset.area).filter(Boolean))];
+  if (areas.length < 2) return;
+  bar.setAttribute("aria-label", t("filterLabel"));
+  ["", ...areas].forEach((area, index) => {
+    const b = el("button", area || t("filterAll"));
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(!area));
+    b.onclick = () => {
+      ui.area = index;
+      [...bar.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      cards.forEach(c => {
+        c.hidden = !!area && c.dataset.area !== area;
+        c.classList.remove("rv", "pop-in");
+        if (!c.hidden) { void c.offsetWidth; c.classList.add("pop-in"); }
+      });
+    };
+    bar.append(b);
+  });
+  if (ui.area && bar.children[ui.area]) bar.children[ui.area].click();
+}
+
+// ---- hiệu ứng: thanh tiến độ cuộn, số đếm lên, ánh sáng theo chuột ----
+let effectCleanups = [];
+let counted = false;
+function setupEffects(root) {
+  effectCleanups.forEach(f => f());
+  effectCleanups = [];
+  const bar = root.querySelector("#progress");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ")";
+    const first = root.querySelector("#featured");
+    const atTop = first.getBoundingClientRect().top > innerHeight * 0.6;
+    const atEnd = max > 0 && scrollY >= max - 2;
+    if (atTop || atEnd) root.querySelectorAll(".links a").forEach(a => {
+      if (atEnd && a.getAttribute("href") === "#contact") a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  effectCleanups.push(() => removeEventListener("scroll", onScroll));
+  onScroll();
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  if (matchMedia("(pointer: fine)").matches) {
+    root.querySelectorAll(".deck-card, .feature, .mini, .cta").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - r.left + "px");
+        card.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+    });
+  }
+
+  // Số đếm lên một lần khi mở trang (đổi ngôn ngữ thì không đếm lại).
+  if (counted) return;
+  counted = true;
+  root.querySelectorAll(".stat b").forEach(b => {
+    const final = b.textContent;
+    if (!/^\d+$/.test(final)) return;
+    const start = performance.now();
+    const step = now => {
+      const p = Math.min((now - start) / 900, 1);
+      b.textContent = p < 1 ? String(Math.round(final * (1 - Math.pow(1 - p, 3)))) : final;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { b.textContent = final; }, 1200); // tab chạy nền không có khung hình: vẫn hiện số đúng
+  });
 }
 
 // ---- chuyển động: hiện dần khi cuộn tới + đánh dấu phần đang xem trên menu ----
@@ -157,6 +273,8 @@ function setupMotion(root) {
   // Menu: phần nào đang ở giữa màn hình thì gạch chân mục tương ứng.
   const links = [...root.querySelectorAll('nav a[href^="#"]')];
   const spy = new IntersectionObserver(entries => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY >= max - 2) return; // cuối trang: giữ mục "Liên hệ" do thanh cuộn đánh dấu
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => {
