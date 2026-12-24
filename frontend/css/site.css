@@ -51,7 +51,7 @@ nav .theme-toggle:hover{color:var(--a);border-color:var(--a);transform:rotate(18
 .status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:600}
 .status b{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
 .who{display:flex;align-items:center;gap:14px;margin-top:24px}
-.avatar{width:56px;height:56px;flex:none;padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2))}
+.avatar{width:104px;height:104px;flex:none;padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2))}
 .avatar>*{width:100%;height:100%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:17px;object-fit:cover}
 .hello{color:var(--mute);font-size:15px}
 h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;line-height:1.12;letter-spacing:-.04em;margin:12px 0 6px;padding-bottom:.04em;
@@ -216,7 +216,7 @@ footer{padding:48px 24px;text-align:center;color:var(--mute);font-size:13.5px}
   .hero .wrap{gap:24px}
   .hero .chips{display:none}
   .who{margin-top:14px}
-  .avatar{width:44px;height:44px}
+  .avatar{width:72px;height:72px}
   .headline{font-size:16.5px}
   .btns{margin-top:18px;gap:8px}
   .hero .btn{min-height:44px;padding:0 18px}

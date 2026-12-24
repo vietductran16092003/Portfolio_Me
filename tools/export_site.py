@@ -19,6 +19,7 @@ PUBLIC_FILES = ["index.html", "css/site.css", "js/i18n.js", "js/render.js", "js/
 # kind trong seed -> tên nhóm mà render.js đọc (giống backend/app/routes/portfolio.py)
 GROUPS = {"direction": "directions", "intern_project": "intern_projects", "project": "projects",
           "experience": "experience", "education": "education"}
+PHOTO = ROOT / "frontend" / "photo.jpg"  # ảnh đại diện khi xuất không dùng --from
 PHOTO_EXT = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 
 
@@ -27,7 +28,7 @@ def _from_seed(lang: str) -> dict:
     i18n = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(i18n)
     seed = json.loads((ROOT / "database" / "seed_content.json").read_text(encoding="utf-8"))
-    content = {"info": {**seed["info"], "hasPhoto": False}}
+    content = {"info": {**seed["info"], "hasPhoto": PHOTO.exists()}}
     content.update({name: seed["items"].get(kind, []) for kind, name in GROUPS.items()})
     return i18n.localize(content, lang)
 
@@ -55,7 +56,9 @@ def export(out: Path, fetch=None) -> None:
         (out / "data" / f"{lang}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
     photo_url = "/photo.jpg"
-    if has_photo:
+    if has_photo and not fetch:
+        shutil.copyfile(PHOTO, out / "photo.jpg")
+    elif has_photo:
         body, content_type = fetch("/api/photo")
         photo_url = "/photo." + PHOTO_EXT.get(content_type, "jpg")
         (out / photo_url[1:]).write_bytes(body)

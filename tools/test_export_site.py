@@ -20,16 +20,20 @@ class ExportSiteTest(unittest.TestCase):
     def test_only_public_files_are_exported(self):
         files = sorted(p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file())
         self.assertEqual(files, ["css/site.css", "data/en.json", "data/vi.json", "index.html",
-                                 "js/i18n.js", "js/render.js", "js/theme.js", "js/ui.json"])
+                                 "js/i18n.js", "js/render.js", "js/theme.js", "js/ui.json", "photo.jpg"])
 
     def test_data_is_localized_and_grouped_like_the_api(self):
         seed = json.loads((ROOT / "database" / "seed_content.json").read_text(encoding="utf-8"))
         for lang in ("vi", "en"):
             data = json.loads(self.read(f"data/{lang}.json"))
             self.assertEqual(data["info"]["headline"], seed["info"]["headline"][lang])
-            self.assertFalse(data["info"]["hasPhoto"])
+            self.assertTrue(data["info"]["hasPhoto"])
             self.assertEqual(len(data["directions"]), len(seed["items"]["direction"]))
             self.assertEqual(len(data["projects"]), len(seed["items"]["project"]))
+
+    def test_repo_photo_is_published(self):
+        self.assertEqual((self.out / "photo.jpg").read_bytes(), (ROOT / "frontend" / "photo.jpg").read_bytes())
+        self.assertIn('"/photo.jpg"', self.read("js/render.js"))
 
     def test_page_reads_static_data_not_the_api(self):
         html = self.read("index.html")
