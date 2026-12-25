@@ -127,7 +127,7 @@ li::marker{color:var(--a)}
 /* Khung có ảnh: ảnh phủ kín, không che gì lên ảnh; cột ảnh rộng hơn để ít bị cắt. */
 .feature.has-shot{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .cover .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
-.has-shot .cover{padding:0;aspect-ratio:1162/867;align-self:stretch}
+.has-shot .cover{padding:0;aspect-ratio:1162/867;width:100%;min-width:0;min-height:0;align-self:center}
 .has-shot .cover::before{content:none} /* không để số thứ tự che ảnh */
 .cover .flow{flex-direction:column;align-items:flex-start;gap:16px}
 .cover .flow>span{font-size:14px;padding:8px 14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
