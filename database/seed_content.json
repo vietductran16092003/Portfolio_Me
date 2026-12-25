@@ -183,7 +183,8 @@
       }
     ],
     "intern_project": [
-      {
+      {
+        "image": "img/avatar-platform.webp",
         "title": {
           "vi": "Avatar Platform",
           "en": "Avatar Platform"
