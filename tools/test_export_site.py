@@ -19,7 +19,7 @@ class ExportSiteTest(unittest.TestCase):
 
     def test_only_public_files_are_exported(self):
         files = sorted(p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file())
-        self.assertEqual(files, ["css/site.css", "data/en.json", "data/vi.json", "index.html",
+        self.assertEqual(files, ["css/site.css", "data/en.json", "data/vi.json", "img/eco-arch.webp", "index.html",
                                  "js/i18n.js", "js/render.js", "js/theme.js", "js/ui.json", "photo.jpg"])
 
     def test_data_is_localized_and_grouped_like_the_api(self):

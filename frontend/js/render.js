@@ -156,6 +156,12 @@ function renderPortfolio(data, root, onLang) {
 
     const c = el("article", "", "feature"), cv = el("div", "", "cover"), b = el("div", "", "body");
     c.id = "p" + n;
+    // Chỉ nhận ảnh nằm trong thư mục img/ của trang.
+    if (/^img\/[\w-]+\.(webp|jpe?g|png)$/.test(p.image || "")) {
+      const shot = el("img", "", "shot");
+      shot.src = p.image; shot.alt = p.title; shot.loading = "lazy";
+      cv.append(shot);
+    }
     cv.append(flowEl(p));
     b.append(meta(p), el("h3", p.title), el("p", p.text), listEl(p.highlights), tagsEl(p.tags));
     const a = go(p); if (a) b.append(a);

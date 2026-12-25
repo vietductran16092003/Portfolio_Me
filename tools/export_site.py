@@ -48,6 +48,9 @@ def export(out: Path, fetch=None) -> None:
         shutil.copyfile(ROOT / "frontend" / name, out / name)
     _replace(out / "index.html", '"/api/portfolio?lang=" + lang', '"/data/" + lang + ".json"')
 
+    if (ROOT / "frontend" / "img").is_dir():  # ảnh chụp dự án
+        shutil.copytree(ROOT / "frontend" / "img", out / "img")
+
     (out / "data").mkdir()
     has_photo = False
     for lang in ("vi", "en"):
