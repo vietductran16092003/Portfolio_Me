@@ -160,7 +160,7 @@ function renderPortfolio(data, root, onLang) {
     if (/^img\/[\w-]+\.(webp|jpe?g|png)$/.test(p.image || "")) {
       const shot = el("img", "", "shot");
       shot.src = p.image; shot.alt = p.title; shot.loading = "lazy";
-      cv.append(shot);
+      c.append(shot); // nằm trên cùng, rộng hết thẻ
     }
     cv.append(flowEl(p));
     b.append(meta(p), el("h3", p.title), el("p", p.text), listEl(p.highlights), tagsEl(p.tags));
