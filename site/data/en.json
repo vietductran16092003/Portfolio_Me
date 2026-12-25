@@ -109,7 +109,8 @@
     "Gathered requirements and wrote the analysis and system design documents",
     "Built the interface and API, with SSO login and permissions",
     "Containerized with Docker and deployed to Kubernetes and Azure Container Apps",
-    "Wrote the secure CI/CD pipeline on GitHub Actions"
+    "Wrote the secure CI/CD pipeline on GitHub Actions",
+    "Tested the app with the Playwright plugin together with Claude"
    ],
    "cover": [
     "Requirements",
@@ -350,11 +351,12 @@
    ]
   },
   {
-   "time": "03/2026 – 10/2026",
+   "time": "03/2026 – 11/2026",
    "title": "DevSecOps intern (also helping with IT support)",
    "place": "IT Department (FIM), FPT Corporation",
    "points": [
     "Developed, tested and deployed internal projects (see the internship projects section).",
+    "Used AI to analyze and write CI pipelines following existing scenarios.",
     "Installed Windows and Office and prepared machines for new employees.",
     "Helped resolve computer, printer, Wi-Fi and VPN issues.",
     "Provided technical support at internal events and contests."

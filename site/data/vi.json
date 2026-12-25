@@ -109,7 +109,8 @@
     "Lấy yêu cầu, viết tài liệu phân tích và thiết kế hệ thống",
     "Phát triển giao diện và API, đăng nhập SSO, phân quyền",
     "Đóng gói Docker, triển khai lên Kubernetes và Azure Container Apps",
-    "Viết pipeline CI/CD bảo mật trên GitHub Actions"
+    "Viết pipeline CI/CD bảo mật trên GitHub Actions",
+    "Dùng plugin Playwright kết hợp với Claude để kiểm tra ứng dụng"
    ],
    "cover": [
     "Yêu cầu",
@@ -350,11 +351,12 @@
    ]
   },
   {
-   "time": "03/2026 – 10/2026",
+   "time": "03/2026 – 11/2026",
    "title": "Thực tập sinh DevSecOps (có tham gia hỗ trợ IT)",
    "place": "Phòng CNTT (FIM), Tập đoàn FPT",
    "points": [
     "Phát triển, kiểm thử và triển khai các dự án nội bộ (xem mục Dự án thực tập).",
+    "Tham gia dùng AI để phân tích và viết CI theo kịch bản có sẵn.",
     "Cài đặt Windows, Office; chuẩn bị máy cho nhân viên mới.",
     "Hỗ trợ xử lý sự cố máy tính, máy in, Wi-Fi và VPN.",
     "Hỗ trợ kỹ thuật tại các sự kiện và cuộc thi nội bộ."

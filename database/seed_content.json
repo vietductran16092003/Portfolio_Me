@@ -208,13 +208,15 @@
             "Lấy yêu cầu, viết tài liệu phân tích và thiết kế hệ thống",
             "Phát triển giao diện và API, đăng nhập SSO, phân quyền",
             "Đóng gói Docker, triển khai lên Kubernetes và Azure Container Apps",
-            "Viết pipeline CI/CD bảo mật trên GitHub Actions"
+            "Viết pipeline CI/CD bảo mật trên GitHub Actions",
+            "Dùng plugin Playwright kết hợp với Claude để kiểm tra ứng dụng"
           ],
           "en": [
             "Gathered requirements and wrote the analysis and system design documents",
             "Built the interface and API, with SSO login and permissions",
             "Containerized with Docker and deployed to Kubernetes and Azure Container Apps",
-            "Wrote the secure CI/CD pipeline on GitHub Actions"
+            "Wrote the secure CI/CD pipeline on GitHub Actions",
+            "Tested the app with the Playwright plugin together with Claude"
           ]
         },
         "cover": {
@@ -727,8 +729,8 @@
       },
       {
         "time": {
-          "vi": "03/2026 – 10/2026",
-          "en": "03/2026 – 10/2026"
+          "vi": "03/2026 – 11/2026",
+          "en": "03/2026 – 11/2026"
         },
         "title": {
           "vi": "Thực tập sinh DevSecOps (có tham gia hỗ trợ IT)",
@@ -741,12 +743,14 @@
         "points": {
           "vi": [
             "Phát triển, kiểm thử và triển khai các dự án nội bộ (xem mục Dự án thực tập).",
+            "Tham gia dùng AI để phân tích và viết CI theo kịch bản có sẵn.",
             "Cài đặt Windows, Office; chuẩn bị máy cho nhân viên mới.",
             "Hỗ trợ xử lý sự cố máy tính, máy in, Wi-Fi và VPN.",
             "Hỗ trợ kỹ thuật tại các sự kiện và cuộc thi nội bộ."
           ],
           "en": [
             "Developed, tested and deployed internal projects (see the internship projects section).",
+            "Used AI to analyze and write CI pipelines following existing scenarios.",
             "Installed Windows and Office and prepared machines for new employees.",
             "Helped resolve computer, printer, Wi-Fi and VPN issues.",
             "Provided technical support at internal events and contests."
