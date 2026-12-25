@@ -124,7 +124,11 @@ li::marker{color:var(--a)}
 .cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:250px;padding:26px;border-radius:18px;overflow:hidden;
   background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(140deg,var(--glow),transparent)}
 .cover::before{content:counter(f,decimal-leading-zero);font-size:72px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--a)}
-.cover .shot{display:block;width:calc(100% + 32px);max-width:none;height:auto;margin:0 -16px -16px;border-radius:12px;border:1px solid var(--line)}
+/* Khung có ảnh: ảnh phủ kín, số thứ tự đè ở góc dưới phải; cột ảnh rộng hơn để ít bị cắt. */
+.feature.has-shot{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cover .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.has-shot .cover{padding:0;aspect-ratio:1162/867;align-self:stretch}
+.has-shot .cover::before{position:absolute;right:12px;bottom:12px;z-index:1;font-size:28px;padding:8px 14px;border-radius:12px;background:var(--card);box-shadow:var(--sh1)}
 .cover .flow{flex-direction:column;align-items:flex-start;gap:16px}
 .cover .flow>span{font-size:14px;padding:8px 14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .cover .flow>span+span::before{left:20px;right:auto;top:auto;bottom:100%;width:2px;height:17px}
@@ -207,6 +211,7 @@ footer{padding:48px 24px;text-align:center;color:var(--mute);font-size:13.5px}
   .feature{grid-template-columns:minmax(0,1fr);gap:8px}
   .cover{min-height:0;padding:14px 18px}
   .cover .flow{display:none}
+  .feature.has-shot{grid-template-columns:minmax(0,1fr)}
   .cover::before{font-size:40px}
   .body{padding:8px 12px 12px}
   .proofs{grid-template-columns:1fr}

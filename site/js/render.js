@@ -161,6 +161,7 @@ function renderPortfolio(data, root, onLang) {
       const shot = el("img", "", "shot");
       shot.src = p.image; shot.alt = p.title; shot.loading = "lazy";
       cv.append(shot);
+      c.classList.add("has-shot");
     }
     if (!cv.firstChild) cv.append(flowEl(p)); // khung có ảnh thì không cần các bước
     b.append(meta(p), el("h3", p.title), el("p", p.text), listEl(p.highlights), tagsEl(p.tags));
