@@ -160,9 +160,9 @@ function renderPortfolio(data, root, onLang) {
     if (/^img\/[\w-]+\.(webp|jpe?g|png)$/.test(p.image || "")) {
       const shot = el("img", "", "shot");
       shot.src = p.image; shot.alt = p.title; shot.loading = "lazy";
-      c.append(shot); // nằm trên cùng, rộng hết thẻ
+      cv.append(shot);
     }
-    cv.append(flowEl(p));
+    if (!cv.firstChild) cv.append(flowEl(p)); // khung có ảnh thì không cần các bước
     b.append(meta(p), el("h3", p.title), el("p", p.text), listEl(p.highlights), tagsEl(p.tags));
     const a = go(p); if (a) b.append(a);
     c.append(cv, b); $("feats").append(c);
