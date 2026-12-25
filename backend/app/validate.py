@@ -1,5 +1,6 @@
 """Kiểm tra dữ liệu chủ trang gửi lên trước khi lưu. Trả về danh sách lỗi (rỗng = hợp lệ)."""
 import datetime
+import re
 import json
 
 from .statuses import STATUSES
@@ -57,6 +58,9 @@ def validate_info(data) -> list[str]:
     email = data.get("email", "")
     if email and "@" not in email:
         errors.append("Email không hợp lệ")
+    phone = data.get("phone", "")
+    if phone and not (isinstance(phone, str) and re.fullmatch(r"\+?[0-9 ]{8,20}", phone)):
+        errors.append("Số điện thoại chỉ gồm chữ số, khoảng trắng và dấu + ở đầu")
     github = data.get("github", "")
     if github and not github.startswith("https://"):
         errors.append("Link GitHub phải bắt đầu bằng https://")

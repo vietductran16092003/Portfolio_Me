@@ -190,7 +190,7 @@ function infoEditor() {
   const info = content.info;
   info.stats = Array.isArray(info.stats) ? info.stats : [];
   const g = group("info", "Thông tin chung");
-  [["name", "Họ tên", "plain"], ["email", "Email", "plain"], ["github", "Link GitHub", "plain"],
+  [["name", "Họ tên", "plain"], ["email", "Email", "plain"], ["phone", "Số điện thoại", "plain"], ["github", "Link GitHub", "plain"],
    ["location", "Nơi ở", "cell"], ["headline", "Câu giới thiệu lớn đầu trang", "cell", true]].forEach(f => g.append(field(info, f)));
   info.stats.forEach((s, i) => {
     g.append(plainField(s, "value", `Ô số ${i + 1}: con số`), cellField(s, "label", `Ô số ${i + 1}: chú thích`, false, false));

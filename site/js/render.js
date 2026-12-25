@@ -64,7 +64,7 @@ function el(tag, text, cls) {
   if (cls) e.className = cls;
   return e;
 }
-function isSafeUrl(u) { return typeof u === "string" && /^(https?:|mailto:)/i.test(u); }
+function isSafeUrl(u) { return typeof u === "string" && /^(https?:|mailto:|tel:)/i.test(u); }
 // Trả null khi địa chỉ không an toàn (vd javascript:) để không dựng thẻ <a> cho nó.
 function link(text, href, cls) {
   const internal = typeof href === "string" && href.startsWith("#");
@@ -173,6 +173,17 @@ function renderPortfolio(data, root, onLang) {
 
   (data.experience || []).forEach(j => { const d = el("div", "", "job"); d.append(el("h3", j.title), el("div", j.time + " · " + j.place, "meta"), listEl(j.points)); $("jobs").append(d); });
   (data.education || []).forEach(x => $("edu").append(el("li", x.text)));
+  const contacts = el("ul", "", "contacts");
+  [["phone", info.phone, info.phone && "tel:" + info.phone.replace(/\s/g, "")],
+   ["email", info.email, info.email && "mailto:" + info.email],
+   ["github", info.github && info.github.replace(/^https:\/\//, ""), info.github]].forEach(([key, text, href]) => {
+    const a = text && link(text, href);
+    if (!a) return;
+    const li = el("li");
+    li.append(el("span", t(key)), a);
+    contacts.append(li);
+  });
+  $("cta").before(contacts);
   [info.email ? link(t("sendEmail"), "mailto:" + info.email, "btn main") : null, link(t("github"), info.github, "btn")]
     .forEach(a => a && $("cta").append(a));
   $("foot").textContent = name + (info.email ? " · " + info.email : "");
